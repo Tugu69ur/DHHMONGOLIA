@@ -1,16 +1,30 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 type Lang = "MN" | "EN" | "中文";
+type ChatMessage = { id: number; kind: "user" | "bot"; text: string };
+const sectionIds = ["home", "about", "services", "lawyers", "news", "contact"];
 const copy = {
   MN: {
+    pageTitle: "DHH Law Mongolia | Хууль зүйн зөвлөх үйлчилгээ",
+    pageDescription:
+      "DHH Law Mongolia — Иргэн, бизнес, байгууллага болон хөрөнгө оруулагчдад зориулсан хууль зүйн цогц зөвлөх үйлчилгээ.",
+    topLocation: "УЛААНБААТАР · МОНГОЛ УЛС",
     eyebrow: "DHH LAW MONGOLIA · ХУУЛЬ ЗҮЙН МЕНЕЖМЕНТ",
     title: (
-      <>
-        Таны итгэл.
-        <br />
-        <i>Бидний хариуцлага.</i>
-      </>
+      <span className="pledge">
+        <span className="pledge-row">
+          <span className="pledge-big">Бид</span>
+          <span className="pledge-small">
+            ёс зүй
+            <br />
+            шударга ёс
+            <br />
+            тогтвортой байдлыг
+          </span>
+        </span>
+        <i className="pledge-italic">баримтлана</i>
+      </span>
     ),
     intro:
       "Иргэн, бизнес эрхлэгч, байгууллага болон хөрөнгө оруулагчдын эрх ашгийг хамгаалах хууль зүйн цогц зөвлөх үйлчилгээ.",
@@ -36,7 +50,7 @@ const copy = {
     lawyersK: "МАНАЙ БАГ",
     lawyersH: "Туршлагатай баг, таны талд",
     lawyersP:
-      "DHH-ийн Монгол дахь баг болон олон улсын хуулийн сүлжээтэй хамтран ажиллана. Хуульч тус бүрийн намтар, туршлагыг шинэчлэх боломжтой.",
+      "Монгол дахь хуульч, зөвлөхүүд олон улсын DHH хуулийн сүлжээтэй хамтран ажилладаг. Багийн мэргэшил, туршлагатай танилцана уу.",
     newsK: "МЭДЭЭ, МЭДЭЭЛЭЛ",
     newsH: "Хуулийн орчны шинэчлэл",
     contactK: "ХОЛБОО БАРИХ",
@@ -45,6 +59,12 @@ const copy = {
     chat: "DHH туслах",
     chatStart:
       "Сайн байна уу! Та ямар асуудлаар мэдээлэл авахыг хүсэж байна вэ?",
+    chatDisclaimer:
+      "Автомат хариулт нь зөвхөн ерөнхий мэдээлэл бөгөөд хууль зүйн зөвлөгөө биш. Нууц болон хувийн мэдээллээ бүү илгээнэ үү.",
+    chatStatus: "Ерөнхий мэдээллийн туслах",
+    closeChat: "Чат хаах",
+    menuLabel: "Цэс нээх",
+    skipToContent: "Үндсэн агуулга руу очих",
     chatHint: "Асуултаа бичнэ үү…",
     send: "Илгээх",
     services: [
@@ -66,14 +86,14 @@ const copy = {
     ],
     read: "Дэлгэрэнгүй",
     role: "Хуульч · Өмгөөлөгч",
-    location: "СБД, 9-р хороо, Ногоон нуур гудамж, SPS Building, 503 тоот",
+    location: "Улаанбаатар хот, Чингэлтэй дүүрэг, MN Tower, 1909 тоот",
     hours: "Ажлын цаг: мэдээллийг шинэчилнэ",
     newsP: "Хууль зүйн мэдээлэл, компанийн мэдээг энэ хэсэгт нийтэлнэ.",
     profile: "Танилцуулга",
     org: "Байгууллагын танилцуулга",
     human: "Хуульчдын танилцуулга",
-    email: "info@dhhmongolia.mn",
-    phones: ["7011 8688", "8803 4950", "8882 8877"],
+    email: "dhhmongolia.fr@gmail.com",
+    phones: ["7011 8688", "8911 5075"],
     network:
       "DHH Mongolia нь Дэхэ Хэн (DHH) хуулийн сүлжээ болон Монгол, Хятад дахь хамтрагч оффисуудтай хамтран ажилладаг. Тус сүлжээ нь АНУ, Канад, Япон зэрэг улсад 12 оффистой. Таны өгсөн байгууллагын танилцуулгад багийн хуульчдын 25 хүртэлх жилийн, зөвлөх мэргэжилтнүүдийн 40 хүртэлх жилийн туршлагыг дурдсан.",
     values:
@@ -82,6 +102,10 @@ const copy = {
       "Монгол · Хятад · Англи · Солонгос · Орос хэлний гэрээний үйлчилгээ",
   },
   EN: {
+    pageTitle: "DHH Law Mongolia | Legal Advisory Services",
+    pageDescription:
+      "Comprehensive legal advisory services for individuals, businesses, organizations and investors in Mongolia.",
+    topLocation: "ULAANBAATAR · MONGOLIA",
     eyebrow: "DHH LAW MONGOLIA · LEGAL MANAGEMENT",
     title: (
       <>
@@ -107,7 +131,7 @@ const copy = {
     lawyersK: "OUR TEAM",
     lawyersH: "An experienced team, on your side",
     lawyersP:
-      "Our Mongolia team works with the wider DHH legal network. Individual lawyer profiles and experience can be added here.",
+      "Our Mongolia lawyers and advisers work with the wider DHH legal network. Explore the team’s practice areas and experience.",
     newsK: "INSIGHTS",
     newsH: "Legal updates and news",
     contactK: "CONTACT",
@@ -115,6 +139,12 @@ const copy = {
     contactP: "Reach out to start a conversation with our team.",
     chat: "DHH assistant",
     chatStart: "Hello! What would you like to know about our services?",
+    chatDisclaimer:
+      "Automated replies provide general information only, not legal advice. Do not send confidential or personal information.",
+    chatStatus: "Automated general information",
+    closeChat: "Close chat",
+    menuLabel: "Open navigation menu",
+    skipToContent: "Skip to main content",
     chatHint: "Type your question…",
     send: "Send",
     services: [
@@ -136,15 +166,14 @@ const copy = {
     ],
     read: "Learn more",
     role: "Lawyer · Attorney",
-    location:
-      "SPS Building, Room 503, Nogoon Nuur Street, 9th Khoroo, Sukhbaatar District, Ulaanbaatar",
+    location: "MN Tower, Room 1909, Chingeltei District, Ulaanbaatar",
     hours: "Office hours: to be updated",
     newsP: "Legal updates and firm news will be published here.",
     profile: "Profile",
     org: "About the firm",
     human: "Lawyer profiles",
-    email: "info@dhhmongolia.mn",
-    phones: ["7011 8688", "8803 4950", "8882 8877"],
+    email: "dhhmongolia.fr@gmail.com",
+    phones: ["7011 8688", "8911 5075"],
     network:
       "DHH Mongolia collaborates with the wider DHH law firm network, including 12 international offices in countries such as the United States, Canada and Japan, as well as partner offices across China. The supplied company profile describes lawyers with up to 25 years of experience and advisors and specialists with up to 40 years of experience.",
     values:
@@ -153,6 +182,9 @@ const copy = {
       "Contract services in Mongolian, Chinese, English, Korean and Russian",
   },
   中文: {
+    pageTitle: "DHH Law Mongolia | 法律咨询服务",
+    pageDescription: "为蒙古国个人、企业、机构及投资者提供全面的法律咨询服务。",
+    topLocation: "蒙古国 · 乌兰巴托",
     eyebrow: "DHH LAW MONGOLIA · 法律管理",
     title: (
       <>
@@ -177,7 +209,7 @@ const copy = {
     lawyersK: "我们的团队",
     lawyersH: "经验丰富的团队，为您提供支持",
     lawyersP:
-      "蒙古团队与德和衡法律网络及合作办公室协作。律师个人简介及经验资料可在此补充。",
+      "蒙古团队的律师与顾问和德和衡法律网络协作。欢迎了解团队的专业领域与经验。",
     newsK: "资讯动态",
     newsH: "法律资讯与动态",
     contactK: "联系方式",
@@ -185,6 +217,12 @@ const copy = {
     contactP: "欢迎联系我们，开启沟通。",
     chat: "DHH 助手",
     chatStart: "您好！请问您想了解哪方面的服务？",
+    chatDisclaimer:
+      "自动回复仅提供一般信息，不构成法律意见。请勿发送机密或个人信息。",
+    chatStatus: "自动一般信息助手",
+    closeChat: "关闭聊天",
+    menuLabel: "打开导航菜单",
+    skipToContent: "跳转至主要内容",
     chatHint: "请输入您的问题…",
     send: "发送",
     services: [
@@ -206,14 +244,14 @@ const copy = {
     ],
     read: "了解更多",
     role: "律师 · 法律顾问",
-    location: "蒙古国乌兰巴托苏赫巴托区第9分区，诺贡努尔街 SPS 大厦503室",
+    location: "蒙古国乌兰巴托市，青格尔泰区，MN Tower，1909室",
     hours: "工作时间：待更新",
     newsP: "法律资讯及公司动态将在此发布。",
     profile: "个人简介",
     org: "机构介绍",
     human: "律师介绍",
-    email: "info@dhhmongolia.mn",
-    phones: ["7011 8688", "8803 4950", "8882 8877"],
+    email: "dhhmongolia.fr@gmail.com",
+    phones: ["7011 8688", "8911 5075"],
     network:
       "蒙古DHH与德和衡律师事务所国际网络及合作办公室协作。该网络在美国、加拿大、日本等国家设有12家分所，并与中国各地的办公室合作。您提供的公司介绍称，律师团队成员拥有最长25年的从业经验，顾问及专业人士拥有最长40年的经验。",
     values: "专业立所 · 团队协作 · 以客户目标与需求为核心",
@@ -227,32 +265,84 @@ function chatbotReply(question: string, lang: Lang) {
   const has = (...terms: string[]) => terms.some((term) => q.includes(term));
 
   if (
-    has("advice", "my case", "my situation", "what should i do", "өмгөөл", "миний хэрэг", "яах вэ", "зөвлөгөө өг", "法律建议", "我的案件", "怎么办", "案件怎么办")
+    has(
+      "advice",
+      "my case",
+      "my situation",
+      "what should i do",
+      "өмгөөл",
+      "миний хэрэг",
+      "яах вэ",
+      "зөвлөгөө өг",
+      "法律建议",
+      "我的案件",
+      "怎么办",
+      "案件怎么办",
+    )
   ) {
     return lang === "MN"
-      ? "Энэ чат нь таны тодорхой хэрэгт хууль зүйн зөвлөгөө өгөхгүй. Нууц болон хувийн мэдээллээ энд бүү оруулна уу. Таны асуудлыг хуульчтай ярилцахын тулд +976 7011 8688 дугаарт залгах эсвэл info@dhhmongolia.mn хаягаар бичнэ үү."
+      ? "Энэ чат нь таны тодорхой хэрэгт хууль зүйн зөвлөгөө өгөхгүй. Нууц болон хувийн мэдээллээ энд бүү оруулна уу. Таны асуудлыг хуульчтай ярилцахын тулд +976 7011 8688 дугаарт залгах эсвэл dhhmongolia.fr@gmail.com хаягаар бичнэ үү."
       : lang === "EN"
-        ? "I can share general information, but I can’t assess your specific case or provide legal advice here. Please don’t share confidential or personal information in this chat. Call +976 7011 8688 or email info@dhhmongolia.mn to speak with the firm."
-        : "本聊天仅提供一般信息，不能评估您的具体案件或提供法律意见。请勿在此分享机密或个人信息。请致电 +976 7011 8688 或发送邮件至 info@dhhmongolia.mn 联系律师事务所。";
+        ? "I can share general information, but I can’t assess your specific case or provide legal advice here. Please don’t share confidential or personal information in this chat. Call +976 7011 8688 or email dhhmongolia.fr@gmail.com to speak with the firm."
+        : "本聊天仅提供一般信息，不能评估您的具体案件或提供法律意见。请勿在此分享机密或个人信息。请致电 +976 7011 8688 或发送邮件至 dhhmongolia.fr@gmail.com 联系律师事务所。";
   }
 
-  if (has("hour", "open", "working time", "schedule", "hours", "ажлын цаг", "цагийн хуваарь", "цагийн хуваари", "цагт ажил", "хэдээс", "营业时间", "工作时间", "几点开门")) {
+  if (
+    has(
+      "hour",
+      "open",
+      "working time",
+      "schedule",
+      "hours",
+      "ажлын цаг",
+      "цагийн хуваарь",
+      "цагийн хуваари",
+      "цагт ажил",
+      "хэдээс",
+      "营业时间",
+      "工作时间",
+      "几点开门",
+    )
+  ) {
     return lang === "MN"
-      ? "Ажлын цагийн мэдээлэл одоогоор баталгаажаагүй байна. +976 7011 8688 дугаарт залгах эсвэл info@dhhmongolia.mn хаягаар лавлана уу."
+      ? "Ажлын цагийн мэдээлэл одоогоор баталгаажаагүй байна. +976 7011 8688 дугаарт залгах эсвэл dhhmongolia.fr@gmail.com хаягаар лавлана уу."
       : lang === "EN"
-        ? "Office hours have not yet been confirmed. Please call +976 7011 8688 or email info@dhhmongolia.mn."
-        : "办公时间尚未确认。请致电 +976 7011 8688 或发送邮件至 info@dhhmongolia.mn 查询。";
+        ? "Office hours have not yet been confirmed. Please call +976 7011 8688 or email dhhmongolia.fr@gmail.com."
+        : "办公时间尚未确认。请致电 +976 7011 8688 或发送邮件至 dhhmongolia.fr@gmail.com 查询。";
   }
 
-  if (has("where", "address", "location", "хаяг", "хаана", "хаягтай", "地址", "在哪里", "地点")) {
+  if (
+    has(
+      "where",
+      "address",
+      "location",
+      "хаяг",
+      "хаана",
+      "хаягтай",
+      "地址",
+      "在哪里",
+      "地点",
+    )
+  ) {
     return lang === "MN"
-      ? "Манай оффис: Улаанбаатар хот, Сүхбаатар дүүрэг, 9-р хороо, Ногоон нуур гудамж, SPS Building, 503 тоот. Очихын өмнө +976 7011 8688 дугаарт лавлана уу."
+      ? "Манай оффис: Улаанбаатар хот, Чингэлтэй дүүрэг, MN Tower, 1909 тоот. Очихын өмнө +976 7011 8688 дугаарт лавлана уу."
       : lang === "EN"
-        ? "Our listed office address is Room 503, SPS Building, Nogoon Nuur Street, 9th Khoroo, Sukhbaatar District, Ulaanbaatar. Please call +976 7011 8688 before visiting to confirm."
-        : "事务所地址：乌兰巴托市苏赫巴托区第9分区，诺贡努尔街 SPS 大厦503室。前往前请致电 +976 7011 8688 确认。";
+        ? "Our listed office address is MN Tower, Room 1909, Chingeltei District, Ulaanbaatar. Please call +976 7011 8688 before visiting to confirm."
+        : "事务所地址：蒙古国乌兰巴托市，青格尔泰区，MN Tower，1909室。前往前请致电 +976 7011 8688 确认。";
   }
 
-  if (has("language", "speak", "хэлээр", "хэлний", "ямар хэл", "语言", "中文", "англи хэл")) {
+  if (
+    has(
+      "language",
+      "speak",
+      "хэлээр",
+      "хэлний",
+      "ямар хэл",
+      "语言",
+      "中文",
+      "англи хэл",
+    )
+  ) {
     return lang === "MN"
       ? "Вэбсайтад монгол, хятад, англи, солонгос, орос хэлээр гэрээний үйлчилгээ үзүүлдэг гэж мэдээлсэн. Уулзалт, зөвлөгөөний хэлээ урьдчилан +976 7011 8688 дугаарт лавлана уу."
       : lang === "EN"
@@ -260,15 +350,42 @@ function chatbotReply(question: string, lang: Lang) {
         : "网站列出的合同服务语言包括蒙古语、中文、英语、韩语和俄语。请致电 +976 7011 8688 确认是否可使用您偏好的语言进行咨询。";
   }
 
-  if (has("contact", "call", "phone", "email", "утас", "холбоо", "залга", "имэйл", "мэйл", "联系", "电话", "邮箱")) {
+  if (
+    has(
+      "contact",
+      "call",
+      "phone",
+      "email",
+      "утас",
+      "холбоо",
+      "залга",
+      "имэйл",
+      "мэйл",
+      "联系",
+      "电话",
+      "邮箱",
+    )
+  ) {
     return lang === "MN"
-      ? "DHH Law Mongolia-тай +976 7011 8688 дугаараар холбогдох эсвэл info@dhhmongolia.mn хаягт имэйл илгээнэ үү. Вэбсайтад мөн 8803 4950, 8882 8877 дугаарууд байна."
+      ? "DHH Law Mongolia-тай +976 7011 8688 эсвэл +976 8911 5075 дугаараар холбогдох, dhhmongolia.fr@gmail.com хаягт имэйл илгээнэ үү."
       : lang === "EN"
-        ? "Contact DHH Law Mongolia at +976 7011 8688 or info@dhhmongolia.mn. The website also lists 8803 4950 and 8882 8877."
-        : "请致电 +976 7011 8688 或发送邮件至 info@dhhmongolia.mn 联系 DHH Law Mongolia。网站还列有 8803 4950 和 8882 8877。";
+        ? "Contact DHH Law Mongolia at +976 7011 8688 or +976 8911 5075, or email dhhmongolia.fr@gmail.com."
+        : "请致电 +976 7011 8688 或 +976 8911 5075，或发送邮件至 dhhmongolia.fr@gmail.com 联系 DHH Law Mongolia。";
   }
 
-  if (has("service", "help", "offer", "үйлчилгээ", "туслах", "ямар чиглэл", "服务", "业务", "提供什么")) {
+  if (
+    has(
+      "service",
+      "help",
+      "offer",
+      "үйлчилгээ",
+      "туслах",
+      "ямар чиглэл",
+      "服务",
+      "业务",
+      "提供什么",
+    )
+  ) {
     return lang === "MN"
       ? "DHH Law Mongolia нь компани, бүртгэл ба зөвшөөрөл; хөдөлмөрийн харилцаа; иргэн, захиргаа, эрүүгийн маргаан; гэрээ; авлага барагдуулах; виз; компанийн засаглал, комплаенс; оюуны өмч зэрэг чиглэлээр үйлчилгээ үзүүлдэг. Таны асуудлыг хариуцах боломжийг +976 7011 8688 дугаараар лавлана уу."
       : lang === "EN"
@@ -277,10 +394,10 @@ function chatbotReply(question: string, lang: Lang) {
   }
 
   return lang === "MN"
-    ? "Энэ талаар баталгаатай мэдээлэл надад алга байна. +976 7011 8688 дугаарт залгах эсвэл info@dhhmongolia.mn хаягаар бичнэ үү. Нууц болон хувийн мэдээллээ чатад бүү оруулаарай."
+    ? "Энэ талаар баталгаатай мэдээлэл надад алга байна. +976 7011 8688 дугаарт залгах эсвэл dhhmongolia.fr@gmail.com хаягаар бичнэ үү. Нууц болон хувийн мэдээллээ чатад бүү оруулаарай."
     : lang === "EN"
-      ? "I don’t have confirmed information about that. Please call +976 7011 8688 or email info@dhhmongolia.mn. Don’t share confidential or personal information in the chat."
-      : "我没有关于此问题的已确认信息。请致电 +976 7011 8688 或发送邮件至 info@dhhmongolia.mn。请勿在聊天中提供机密或个人信息。";
+      ? "I don’t have confirmed information about that. Please call +976 7011 8688 or email dhhmongolia.fr@gmail.com. Don’t share confidential or personal information in the chat."
+      : "我没有关于此问题的已确认信息。请致电 +976 7011 8688 或发送邮件至 dhhmongolia.fr@gmail.com。请勿在聊天中提供机密或个人信息。";
 }
 
 function App() {
@@ -288,71 +405,376 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState<string[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [activeSection, setActiveSection] = useState("home");
+  const chatInputRef = useRef<HTMLInputElement>(null);
+  const messageEndRef = useRef<HTMLDivElement>(null);
   const t = copy[lang];
+  useEffect(() => {
+    document.documentElement.lang = lang === "中文" ? "zh-CN" : lang.toLowerCase();
+    document.title = copy[lang].pageTitle;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", copy[lang].pageDescription);
+  }, [lang]);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-22% 0px -66% 0px", threshold: [0, 0.15, 0.4] },
+    );
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (chatOpen) chatInputRef.current?.focus();
+  }, [chatOpen]);
+  useEffect(() => {
+    if (messages.length) messageEndRef.current?.scrollIntoView({ block: "end" });
+  }, [messages]);
+  useEffect(() => {
+    if (!menuOpen && !chatOpen) return;
+    const closeTransientUi = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setChatOpen(false);
+      }
+    };
+    window.addEventListener("keydown", closeTransientUi);
+    return () => window.removeEventListener("keydown", closeTransientUi);
+  }, [menuOpen, chatOpen]);
   const teamDirectoryCopy = {
     MN: {
-      eyebrow: "ХУУЛЬЧДЫН ТАНИЛЦУУЛГА",
+      eyebrow: "МАНАЙ БАГИЙН ГИШҮҮД",
       title: "Манай багийн гишүүд",
       intro:
-        "Профайл бүрт тухайн хүний зураг, албан тушаал, мэргэшил болон туршлагын баталгаажсан мэдээллийг оруулна.",
-      cardLabel: "ПРОФАЙЛЫН ЗАГВАР",
-      name: "Нэр, овог",
-      role: "Албан тушаал нэмнэ",
-      bio: "Товч намтар, мэргэшлийн чиглэл болон туршлагын мэдээллийг энд нэмнэ.",
-      fields: ["Мэргэшил", "Туршлага", "Хэл"],
-      value: "Мэдээлэл нэмнэ",
-      photo: "ЗУРАГ НЭМНЭ",
+        "Хууль зүй, татвар, арбитр, компанийн засаглал болон дэд бүтцийн чиглэлээр ажилладаг манай багийн танилцуулга.",
+      fields: ["Мэргэшил", "Туршлага"],
     },
     EN: {
-      eyebrow: "MEET OUR LAWYERS",
+      eyebrow: "MEET OUR TEAM",
       title: "The people behind our work",
       intro:
-        "Each profile is ready for a verified portrait, position, practice areas and experience.",
-      cardLabel: "PROFILE TEMPLATE",
-      name: "Full name",
-      role: "Add position",
-      bio: "Add a short biography, practice areas and experience here.",
-      fields: ["Practice areas", "Experience", "Languages"],
-      value: "Add details",
-      photo: "ADD PHOTO",
+        "Our team works across legal practice, tax, arbitration, corporate governance and infrastructure.",
+      fields: ["Practice areas", "Background"],
     },
     中文: {
-      eyebrow: "律师团队介绍",
+      eyebrow: "团队成员",
       title: "认识我们的团队",
-      intro: "每个简介均可补充经确认的照片、职务、专业领域及从业经验。",
-      cardLabel: "简介模板",
-      name: "姓名",
-      role: "添加职务",
-      bio: "在此添加个人简介、专业领域及从业经验。",
-      fields: ["专业领域", "从业经验", "语言"],
-      value: "添加信息",
-      photo: "添加照片",
+      intro: "团队服务涵盖法律实务、税务、仲裁、公司治理及基础设施项目。",
+      fields: ["专业领域", "专业背景"],
     },
   }[lang];
-  const teamProfiles = Array.from({ length: 3 }, (_, index) => index + 1);
+  const teamProfiles = [
+    {
+      name: "Batbayar Dash",
+      photo: "/team-batbayar.jpg",
+      copy: {
+        MN: {
+          role: "Өмгөөлөгч, хуульч",
+          bio: "Эрүүгийн эрх зүйн чиглэлээр ажиллаж, Монгол дахь гадаадын иргэн, байгууллагын эрх ашгийг төлөөлөн хамгаалдаг.",
+          practice: "Эрүүгийн эрх зүй · Өмгөөлөл · Олон улсын хэрэг",
+          background: "2006 оноос хуульчаар ажилласан.",
+        },
+        EN: {
+          role: "Advocate and lawyer",
+          bio: "Practises criminal law and represents the interests of foreign individuals and organizations in Mongolia.",
+          practice: "Criminal law · Advocacy · Cross-border matters",
+          background: "Practising as a lawyer since 2006.",
+        },
+        中文: {
+          role: "律师、辩护律师",
+          bio: "从事刑事法律业务，并在蒙古国代表外国个人及机构维护其合法权益。",
+          practice: "刑事法律 · 辩护 · 跨境事务",
+          background: "自2006年起从事律师工作。",
+        },
+      },
+    },
+    {
+      name: "Battsengel Batdelger",
+      photo: null,
+      copy: {
+        MN: {
+          role: "Өмгөөлөгч, хуульч",
+          bio: "Прокурор, шүүгчээр ажиллаж байсан туршлагатай. Эрүүгийн болон иргэний маргаанд хууль зүйн туслалцаа үзүүлдэг.",
+          practice: "Эрүүгийн эрх зүй · Шүүхийн маргаан · Хөдөлмөрийн харилцаа",
+          background: "Шүүх, прокурорын байгууллагад ажиллаж, 2013 оноос өмгөөлөгчөөр ажилласан.",
+        },
+        EN: {
+          role: "Advocate and lawyer",
+          bio: "A former prosecutor and judge who advises and represents clients in criminal and civil disputes.",
+          practice: "Criminal law · Litigation · Employment matters",
+          background: "Worked in the courts and prosecution service; practising as an advocate since 2013.",
+        },
+        中文: {
+          role: "律师、辩护律师",
+          bio: "曾任检察官及法官，为刑事和民事争议提供法律服务并代理客户。",
+          practice: "刑事法律 · 诉讼 · 劳动事务",
+          background: "曾在法院及检察机关任职，自2013年起从事律师工作。",
+        },
+      },
+    },
+    {
+      name: "Batzorig Badam",
+      photo: "/team-batzorig.jpg",
+      copy: {
+        MN: {
+          role: "Дарга · Хууль зүйн доктор, профессор",
+          bio: "Эрүүгийн хэрэг хянан шийдвэрлэх ажиллагаа, нотлох баримтын онол, практикийн чиглэлээр судалгаа, сургалт явуулдаг.",
+          practice: "Эрүүгийн эрх зүй · Нотлох баримт · Комплаенс",
+          background: "Цагдаа, авлигатай тэмцэх болон төрийн захиргааны байгууллагад удирдах албан тушаал хашиж байсан.",
+        },
+        EN: {
+          role: "Chairman · Doctor and Professor of Law",
+          bio: "His academic and professional work focuses on criminal procedure and the theory and practice of evidence.",
+          practice: "Criminal law · Evidence · Compliance",
+          background: "Held leadership roles in law enforcement, anti-corruption and public administration.",
+        },
+        中文: {
+          role: "主席 · 法学博士、教授",
+          bio: "学术及专业工作侧重刑事诉讼，以及证据理论与实践。",
+          practice: "刑事法律 · 证据 · 合规",
+          background: "曾在执法、反腐败及公共行政机构担任领导职务。",
+        },
+      },
+    },
+    {
+      name: "Erdenechimeg Jamsranjav",
+      photo: null,
+      copy: {
+        MN: {
+          role: "Зөвлөх",
+          bio: "Хууль зүй болон барилгын инженерийн боловсролтой. Шүүх, хувийн хэвшил, төрийн албаны сургалтын байгууллагад ажилласан.",
+          practice: "Хууль зүйн зөвлөгөө · Барилга, инженерийн салбар",
+          background: "МУИС-ийн Хууль зүйн сургууль болон Эрхүү хотын Политехникийн дээд сургуульд суралцсан.",
+        },
+        EN: {
+          role: "Consultant",
+          bio: "Has training in law and civil engineering, with experience in the courts, private sector and public-service training.",
+          practice: "Legal advisory · Construction and engineering",
+          background: "Studied law at the National University of Mongolia and civil engineering in Irkutsk.",
+        },
+        中文: {
+          role: "顾问",
+          bio: "接受过法律及土木工程教育，曾在法院、私营部门及公务员培训机构工作。",
+          practice: "法律咨询 · 建筑与工程",
+          background: "毕业于蒙古国立大学法学院及伊尔库茨克理工学院。",
+        },
+      },
+    },
+    {
+      name: "Yadam Batjargal",
+      photo: "/team-batjargal.jpg",
+      copy: {
+        MN: {
+          role: "Татварын зөвлөх · Хуульч, нягтлан бодогч",
+          bio: "Татварын байгууллагад удирдах болон хяналт шалгалтын чиглэлээр олон жил ажилласан туршлагатай.",
+          practice: "Татвар · Нягтлан бодох бүртгэл · Татварын удирдлага",
+          background: "Мэргэшсэн нягтлан бодогч; татварын зөвлөх болон хуульчийн боловсролтой.",
+        },
+        EN: {
+          role: "Tax consultant · Lawyer and accountant",
+          bio: "Brings extensive experience in tax administration, including leadership and inspection roles in government.",
+          practice: "Tax · Accounting · Tax administration",
+          background: "Qualified accountant with training in tax advisory and law.",
+        },
+        中文: {
+          role: "税务顾问 · 律师、会计师",
+          bio: "在税务行政管理领域拥有丰富经验，曾在政府部门担任管理及稽查职务。",
+          practice: "税务 · 会计 · 税务管理",
+          background: "具有注册会计师资质，并接受过税务咨询及法律教育。",
+        },
+      },
+    },
+    {
+      name: "Bayaraa Tungalagnaran",
+      photo: "/team-tungalagnaran.jpg",
+      copy: {
+        MN: {
+          role: "Гүйцэтгэх захирал · Хуульч",
+          bio: "Бизнесийн эрх зүй, комплаенс болон төрийн байгууллагын судалгааны ажилд төвлөрөн ажилладаг.",
+          practice: "Компанийн эрх зүй · Комплаенс · Судалгаа",
+          background: "Хууль зүйн магистрын зэрэгтэй; бизнесийн болон захиргааны эрх зүйн судалгаа, сургалтын ажилд оролцсон.",
+        },
+        EN: {
+          role: "Chief Executive Officer · Lawyer",
+          bio: "Focuses on business law, compliance and research involving public institutions.",
+          practice: "Corporate law · Compliance · Research",
+          background: "Holds a Master of Laws and has contributed to business and administrative law research and training.",
+        },
+        中文: {
+          role: "首席执行官 · 律师",
+          bio: "工作重点包括商法、合规，以及涉及公共机构的法律研究。",
+          practice: "公司法 · 合规 · 法律研究",
+          background: "拥有法学硕士学位，并参与商法、行政法研究及培训。",
+        },
+      },
+    },
+    {
+      name: "Dolgorsuren Tamir",
+      photo: "/team-dolgorsuren.jpg",
+      copy: {
+        MN: {
+          role: "Говийн бүс хариуцсан захирал · Өмгөөлөгч",
+          bio: "Мөрдөн шалгах байгууллагад ажиллаж байсан туршлагаа өмгөөлөл, бүс нутгийн хууль зүйн үйлчилгээнд ашигладаг.",
+          practice: "Эрүүгийн эрх зүй · Мөрдөн шалгах ажиллагаа · Бүс нутгийн үйлчилгээ",
+          background: "Монголын Цагдаагийн академи болон Орхон их сургуульд хууль зүйн боловсрол эзэмшсэн.",
+        },
+        EN: {
+          role: "Director for the Gobi Region · Advocate",
+          bio: "Draws on prior investigative experience in advocacy and legal services for the Gobi region.",
+          practice: "Criminal law · Investigations · Regional legal services",
+          background: "Studied law at the Mongolian Police Academy and Orkhon University.",
+        },
+        中文: {
+          role: "戈壁地区负责人 · 辩护律师",
+          bio: "曾从事调查工作，并将相关经验运用于辩护及戈壁地区法律服务。",
+          practice: "刑事法律 · 调查 · 地区法律服务",
+          background: "毕业于蒙古警察学院及鄂尔浑大学法学专业。",
+        },
+      },
+    },
+    {
+      name: "Otgonbayar Lkhamsuren",
+      photo: "/team-otgonbayar.jpg",
+      copy: {
+        MN: {
+          role: "Зөвлөх хуульч · Арбитрч, эвлэрүүлэн зуучлагч",
+          bio: "Барилга, дэд бүтэц болон санхүүгийн зах зээлийн төсөлд хууль зүйн зөвлөгөө өгч, олон улсын арбитрын ажиллагаанд оролцдог.",
+          practice: "Барилга, дэд бүтэц · Арбитр · Өрсөлдөөний эрх зүй",
+          background: "Эдинбургийн их сургуульд өрсөлдөөний эрх зүйн магистрын зэрэг хамгаалсан; хууль зүйн докторын хөтөлбөрт суралцаж байна.",
+        },
+        EN: {
+          role: "Of Counsel · Arbitrator and mediator",
+          bio: "Advises on construction, infrastructure and financial-market projects and serves in international arbitration.",
+          practice: "Construction and infrastructure · Arbitration · Competition law",
+          background: "Earned an LLM in Competition Law and Innovation at the University of Edinburgh; currently a PhD candidate in law.",
+        },
+        中文: {
+          role: "顾问律师 · 仲裁员、调解员",
+          bio: "为建设、基础设施及金融市场项目提供法律咨询，并参与国际仲裁。",
+          practice: "建设与基础设施 · 仲裁 · 竞争法",
+          background: "获爱丁堡大学竞争法与创新法学硕士学位；现为法学博士候选人。",
+        },
+      },
+    },
+    {
+      name: "Tamir Zorigt",
+      photo: "/team-tamir-zorigt.jpg",
+      copy: {
+        MN: {
+          role: "Төвийн бүс хариуцсан захирал · Хуульч, өмгөөлөгч",
+          bio: "Дотоод, гадаадын хөрөнгө оруулагчдад компанийн худалдан авалт, уул уурхай, эрчим хүч, дэд бүтцийн асуудлаар зөвлөгөө өгдөг.",
+          practice: "M&A · Уул уурхай, эрчим хүч · Дэд бүтэц · Эрүүл мэнд",
+          background: "Хууль зүйн болон бизнесийн удирдлагын бакалаврын зэрэгтэй.",
+        },
+        EN: {
+          role: "Director for the Central Region · Lawyer and advocate",
+          bio: "Advises domestic and international investors on acquisitions, mining, energy and infrastructure matters.",
+          practice: "M&A · Mining and energy · Infrastructure · Healthcare",
+          background: "Holds bachelor’s degrees in law and business administration.",
+        },
+        中文: {
+          role: "中部地区负责人 · 律师、辩护律师",
+          bio: "为蒙古国及国际投资者提供并购、矿业、能源及基础设施法律咨询。",
+          practice: "并购 · 矿业与能源 · 基础设施 · 医疗",
+          background: "拥有法学及工商管理学士学位。",
+        },
+      },
+    },
+  ];
   const serviceGroups = [
-    { title: lang === "MN" ? "Компани ба зохицуулалт" : lang === "EN" ? "Corporate & compliance" : "企业与合规", indices: [0, 3, 12, 13], image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" },
-    { title: lang === "MN" ? "Гэрээ ба оюуны өмч" : lang === "EN" ? "Contracts & intellectual property" : "合同与知识产权", indices: [6, 14], image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85" },
-    { title: lang === "MN" ? "Маргаан ба авлага" : lang === "EN" ? "Disputes & debt recovery" : "争议解决与债务追偿", indices: [2, 4, 7], image: "/handshaking.jpg" },
-    { title: lang === "MN" ? "Хөдөлмөр ба ажлын байр" : lang === "EN" ? "Employment & workplace" : "劳动关系与职场", indices: [1, 9, 10], image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" },
-    { title: lang === "MN" ? "Хөрөнгө оруулалт ба зөвлөгөө" : lang === "EN" ? "Investment & advisory" : "投资与法律咨询", indices: [5, 11], image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=85" },
-    { title: lang === "MN" ? "Виз ба зөвшөөрөл" : lang === "EN" ? "Visas & permits" : "签证与许可", indices: [8], image: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" },
+    {
+      title:
+        lang === "MN"
+          ? "Компани ба зохицуулалт"
+          : lang === "EN"
+            ? "Corporate & compliance"
+            : "企业与合规",
+      indices: [0, 3, 12, 13],
+      image: "/service-corporate.png",
+    },
+    {
+      title:
+        lang === "MN"
+          ? "Гэрээ ба оюуны өмч"
+          : lang === "EN"
+            ? "Contracts & intellectual property"
+            : "合同与知识产权",
+      indices: [6, 14],
+      image: "/service-contract.png",
+    },
+    {
+      title:
+        lang === "MN"
+          ? "Маргаан ба авлага"
+          : lang === "EN"
+            ? "Disputes & debt recovery"
+            : "争议解决与债务追偿",
+      indices: [2, 4, 7],
+      image: "/service-dispute.png",
+    },
+    {
+      title:
+        lang === "MN"
+          ? "Хөдөлмөр ба ажлын байр"
+          : lang === "EN"
+            ? "Employment & workplace"
+            : "劳动关系与职场",
+      indices: [1, 9, 10],
+      image: "/handshaking.jpg",
+    },
+    {
+      title:
+        lang === "MN"
+          ? "Хөрөнгө оруулалт ба зөвлөгөө"
+          : lang === "EN"
+            ? "Investment & advisory"
+            : "投资与法律咨询",
+      indices: [5, 11],
+      image: "/service-advisory.png",
+    },
+    {
+      title:
+        lang === "MN"
+          ? "Виз ба зөвшөөрөл"
+          : lang === "EN"
+            ? "Visas & permits"
+            : "签证与许可",
+      indices: [8],
+      image: "/contact-proposal.png",
+    },
   ];
   const jump = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
   };
   const ask = (value = question) => {
-    if (!value.trim()) return;
-    setMessages((old) => [...old, value, chatbotReply(value, lang)]);
+    const message = value.trim();
+    if (!message) return;
+    setMessages((old) => [
+      ...old,
+      { id: old.length, kind: "user", text: message },
+      { id: old.length + 1, kind: "bot", text: chatbotReply(message, lang) },
+    ]);
     setQuestion("");
   };
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        {t.skipToContent}
+      </a>
       <div className="topline">
         <div className="wrap topinner">
-          <span>УЛААНБААТАР · МОНГОЛ УЛС</span>
+          <span>{t.topLocation}</span>
           <a href="tel:70118688">+976 7011 8688</a>
         </div>
       </div>
@@ -361,12 +783,10 @@ function App() {
           <a
             className="brand"
             href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              jump("home");
-            }}
+            aria-label="DHH Law Mongolia — home"
+            onClick={() => setMenuOpen(false)}
           >
-            <img src="/logo.jpg" alt="DHH Law Mongolia" />
+            <img src="/logo.jpg" alt="" />
             <span className="brandname">
               <b>DHH</b>
               <small>LAW MONGOLIA</small>
@@ -375,50 +795,70 @@ function App() {
           <button
             className="menu-toggle"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={
+              menuOpen
+                ? lang === "MN"
+                  ? "Цэс хаах"
+                  : lang === "EN"
+                    ? "Close navigation menu"
+                    : "关闭导航菜单"
+                : t.menuLabel
+            }
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            type="button"
           >
-            ☰
+            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
           </button>
-          <nav className={menuOpen ? "nav open" : "nav"}>
-            {t.nav.map((n, i) => (
-              <button
-                key={n}
-                onClick={() =>
-                  jump(
-                    ["home", "about", "services", "lawyers", "news", "contact"][
-                      i
-                    ],
-                  )
-                }
-                className={i === 0 ? "active" : ""}
-              >
-                {n}
-              </button>
-            ))}
+          <nav
+            className={menuOpen ? "nav open" : "nav"}
+            id="primary-navigation"
+            aria-label={lang === "MN" ? "Үндсэн цэс" : lang === "EN" ? "Main navigation" : "主导航"}
+          >
+            {t.nav.map((n, i) => {
+              const id = sectionIds[i];
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={() => setMenuOpen(false)}
+                  className={activeSection === id ? "active" : ""}
+                  aria-current={activeSection === id ? "location" : undefined}
+                >
+                  {n}
+                </a>
+              );
+            })}
           </nav>
           <div className="righthead">
-            <div className="langs">
+            <div
+              className="langs"
+              role="group"
+              aria-label={lang === "MN" ? "Хэл сонгох" : lang === "EN" ? "Choose language" : "选择语言"}
+            >
               {(["MN", "EN", "中文"] as Lang[]).map((l) => (
                 <button
                   key={l}
                   onClick={() => setLang(l)}
                   className={lang === l ? "selected" : ""}
+                  aria-pressed={lang === l}
+                  type="button"
                 >
                   {l}
                 </button>
               ))}
             </div>
-            <button className="head-cta" onClick={() => jump("contact")}>
+            <button className="head-cta" onClick={() => jump("contact")} type="button">
               {t.contact}
               <span>↗</span>
             </button>
           </div>
         </div>
       </header>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="hero" id="home">
-          <div className="hero-photo" />
-          <div className="hero-shade" />
+          <div className="hero-photo" aria-hidden="true" />
+          <div className="hero-shade" aria-hidden="true" />
           <div className="wrap hero-content">
             <div className="hero-copy">
               <div className="eyebrow light">
@@ -428,11 +868,11 @@ function App() {
               <h1>{t.title}</h1>
               <p>{t.intro}</p>
               <div className="hero-actions">
-                <button className="gold-button" onClick={() => jump("contact")}>
+                <button className="gold-button" onClick={() => jump("contact")} type="button">
                   {t.contact}
                   <span>↗</span>
                 </button>
-                <button className="text-button" onClick={() => jump("about")}>
+                <button className="text-button" onClick={() => jump("about")} type="button">
                   {t.about}
                   <span>↓</span>
                 </button>
@@ -440,10 +880,16 @@ function App() {
             </div>
             <div className="hero-note">
               <span className="note-line" />
-              <span>ХУУЛЬ ЗҮЙН МЭРГЭЖЛИЙН БАГ</span>
+              <span>
+                {lang === "MN"
+                  ? "ХУУЛЬ ЗҮЙН МЭРГЭЖЛИЙН БАГ"
+                  : lang === "EN"
+                    ? "LEGAL EXPERTISE, LOCAL KNOWLEDGE"
+                    : "专业法律服务 · 本地经验"}
+              </span>
             </div>
           </div>
-          <div className="hero-index">
+          <div className="hero-index" aria-hidden="true">
             01 <span>/ 03</span>
           </div>
         </section>
@@ -572,11 +1018,7 @@ function App() {
               {serviceGroups.map((group, i) => (
                 <article className="service-group-card" key={group.title}>
                   <div className="service-group-image">
-                    <img
-                      src={group.image}
-                      alt={group.title}
-                      loading="lazy"
-                    />
+                    <img src={group.image} alt={group.title} loading="lazy" />
                     <span className="service-group-number">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -754,7 +1196,7 @@ function App() {
                 </button>
               </div>
               <div className="team-photo-panel">
-                <img src="/meeting.jpg" alt="DHH Law Mongolia team" />
+                <img src="/team-proposal.png" alt="DHH Law Mongolia team" />
                 <div className="team-photo-caption">
                   <span>DHH LAW MONGOLIA</span>
                   <b>
@@ -779,36 +1221,50 @@ function App() {
                 <p>{teamDirectoryCopy.intro}</p>
               </div>
               <div className="team-profile-grid">
-                {teamProfiles.map((profile) => (
-                  <article className="team-profile" key={profile}>
-                    <div className="team-profile-top">
-                      <span>
-                        {String(profile).padStart(2, "0")} / PROFILE
-                      </span>
-                      <span className="profile-mark">DHH</span>
-                    </div>
-                    <div className="profile-photo-placeholder">
-                      <span>+</span>
-                      <small>{teamDirectoryCopy.photo}</small>
-                    </div>
-                    <div className="profile-content">
-                      <span className="profile-label">
-                        {teamDirectoryCopy.cardLabel}
-                      </span>
-                      <h4>{teamDirectoryCopy.name}</h4>
-                      <p className="profile-role">{teamDirectoryCopy.role}</p>
-                      <p className="profile-bio">{teamDirectoryCopy.bio}</p>
-                      <dl>
-                        {teamDirectoryCopy.fields.map((field) => (
-                          <div key={field}>
-                            <dt>{field}</dt>
-                            <dd>{teamDirectoryCopy.value}</dd>
+                {teamProfiles.map((profile, index) => {
+                  const profileCopy = profile.copy[lang];
+                  return (
+                    <article className="team-profile" key={profile.name}>
+                      <div className="team-profile-top">
+                        <span>{String(index + 1).padStart(2, "0")} / DHH</span>
+                        <span className="profile-mark">DHH</span>
+                      </div>
+                      <div
+                        className={`profile-photo-placeholder${profile.photo ? " has-photo" : ""}`}
+                      >
+                        {profile.photo ? (
+                          <img
+                            src={profile.photo}
+                            alt={profile.name}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span aria-hidden="true">
+                            {profile.name
+                              .split(" ")
+                              .map((part) => part[0])
+                              .join("")}
+                          </span>
+                        )}
+                      </div>
+                      <div className="profile-content">
+                        <h4>{profile.name}</h4>
+                        <p className="profile-role">{profileCopy.role}</p>
+                        <p className="profile-bio">{profileCopy.bio}</p>
+                        <dl>
+                          <div>
+                            <dt>{teamDirectoryCopy.fields[0]}</dt>
+                            <dd>{profileCopy.practice}</dd>
                           </div>
-                        ))}
-                      </dl>
-                    </div>
-                  </article>
-                ))}
+                          <div>
+                            <dt>{teamDirectoryCopy.fields[1]}</dt>
+                            <dd>{profileCopy.background}</dd>
+                          </div>
+                        </dl>
+                        </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -823,11 +1279,16 @@ function App() {
                 </div>
                 <h2>{t.newsH}</h2>
               </div>
-              <button className="round-link" onClick={() => jump("contact")}>
+              <button
+                className="round-link"
+                onClick={() => jump("contact")}
+                aria-label={t.contact}
+                type="button"
+              >
                 ↗
               </button>
             </div>
-            <div className="news-feature">
+            <article className="news-feature">
               <div className="news-art">
                 <div className="news-emblem">
                   DHH
@@ -862,20 +1323,20 @@ function App() {
                   <a
                     href="https://en.deheheng.com/content/35223.html"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     DHH ↗
                   </a>
                   <a
                     href="https://www.legalbusinessonline.com/features/alb-asia-top-50-largest-law-firms-2025"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     Asian Legal Business ↗
                   </a>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </section>
         <section className="contact section" id="contact">
@@ -898,22 +1359,20 @@ function App() {
                 ))}
               </div>
               <div className="social-link">
-                <a href="mailto:info@dhhmongolia.mn">info@dhhmongolia.mn ↗</a>
+                <a href="mailto:dhhmongolia.fr@gmail.com">
+                  dhhmongolia.fr@gmail.com ↗
+                </a>
                 <a
                   href="https://www.facebook.com/profile.php?id=61557382438558"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   Facebook ↗
                 </a>
               </div>
               <div className="wechat-line">
-                WeChat ·{" "}
-                {lang === "MN"
-                  ? "хаяг нэмнэ"
-                  : lang === "EN"
-                    ? "account to be added"
-                    : "待添加账号"}
+                <img src="/wechat-qr.png" alt="WeChat QR code" />
+                <span>WeChat</span>
               </div>
             </div>
             <div className="contact-card">
@@ -953,7 +1412,7 @@ function App() {
                         ? "LOCATION"
                         : "地址"}
                   </small>
-                  <a href={mapUrl} target="_blank" rel="noreferrer">
+                  <a href={mapUrl} target="_blank" rel="noopener noreferrer">
                     {t.location} ↗
                   </a>
                 </div>
@@ -975,7 +1434,7 @@ function App() {
                 className="map-link"
                 href={mapUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <span className="map-pin">⌖</span>
                 {lang === "MN"
@@ -997,21 +1456,38 @@ function App() {
               <small>LAW MONGOLIA</small>
             </span>
           </a>
+          <nav
+            className="footer-nav"
+            aria-label={lang === "MN" ? "Хөл хэсгийн цэс" : lang === "EN" ? "Footer navigation" : "页脚导航"}
+          >
+            {t.nav.map((label, index) => (
+              <a key={sectionIds[index]} href={`#${sectionIds[index]}`}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="footer-contact">
+            <a href="tel:70118688">+976 7011 8688</a>
+            <a href={`mailto:${t.email}`}>{t.email}</a>
+          </div>
           <span>© 2026 DHH Law Mongolia</span>
-          <button onClick={() => jump("home")}>
+          <a className="back-to-top" href="#home">
             {lang === "MN"
               ? "ДЭЭШ БУЦАХ"
               : lang === "EN"
                 ? "BACK TO TOP"
                 : "返回顶部"}{" "}
             ↑
-          </button>
+          </a>
         </div>
       </footer>
       <button
         className="chat-fab"
         onClick={() => setChatOpen(!chatOpen)}
-        aria-label={t.chat}
+        aria-label={chatOpen ? t.closeChat : t.chat}
+        aria-expanded={chatOpen}
+        aria-controls="dhh-chat-window"
+        type="button"
       >
         {chatOpen ? (
           "×"
@@ -1023,28 +1499,41 @@ function App() {
         )}
       </button>
       {chatOpen && (
-        <div className="chat-window">
+        <section
+          className="chat-window"
+          id="dhh-chat-window"
+          role="dialog"
+          aria-modal={false}
+          aria-labelledby="dhh-chat-title"
+          aria-describedby="dhh-chat-disclaimer"
+        >
           <div className="chat-head">
             <div>
-              <b>{t.chat}</b>
-              <small>
-                ●{" "}
-                {lang === "MN"
-                  ? "Онлайн туслах"
-                  : lang === "EN"
-                    ? "Online assistant"
-                    : "在线助手"}
-              </small>
+              <b id="dhh-chat-title">{t.chat}</b>
+              <small>{t.chatStatus}</small>
             </div>
-            <button onClick={() => setChatOpen(false)}>×</button>
+            <button
+              onClick={() => setChatOpen(false)}
+              aria-label={t.closeChat}
+              type="button"
+            >
+              ×
+            </button>
           </div>
-          <div className="chat-body">
+          <div className="chat-body" role="log" aria-live="polite" aria-relevant="additions text">
             <div className="bot-msg">{t.chatStart}</div>
-            {messages.map((m, i) => (
-              <div key={i} className={i % 2 === 0 ? "user-msg" : "bot-msg"}>
-                {m}
+            <p className="chat-disclaimer" id="dhh-chat-disclaimer">
+              {t.chatDisclaimer}
+            </p>
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={message.kind === "user" ? "user-msg" : "bot-msg"}
+              >
+                {message.text}
               </div>
             ))}
+            <div ref={messageEndRef} aria-hidden="true" />
           </div>
           <form
             onSubmit={(e) => {
@@ -1057,10 +1546,16 @@ function App() {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder={t.chatHint}
+              aria-label={t.chatHint}
+              aria-describedby="dhh-chat-disclaimer"
+              maxLength={800}
+              autoComplete="off"
+              ref={chatInputRef}
+              required
             />
-            <button>{t.send} ↗</button>
+            <button type="submit">{t.send} ↗</button>
           </form>
-        </div>
+        </section>
       )}
     </>
   );
