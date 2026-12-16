@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import "./App.css";
 
 type Lang = "MN" | "EN" | "中文";
@@ -40,22 +40,36 @@ const copy = {
     ],
     strip: ["ИРГЭНД", "БИЗНЕСД", "ХӨРӨНГӨ ОРУУЛАГЧДАД"],
     aboutK: "БИДНИЙ ТУХАЙ",
-    aboutH: "Хууль зүйн шийдлийг итгэлтэйгээр.",
+    aboutH: "Таны итгэл – бидний хариуцлага",
     aboutP:
-      "“DHH Law Mongolia” олон улсын хуулийн компани нь иргэд, бизнес эрхлэгч, аж ахуйн нэгж байгууллага болон хөрөнгө оруулагчдын эрх, хууль ёсны ашиг сонирхлыг хамгаалах хууль зүйн менежментийн цогц зөвлөх үйлчилгээ үзүүлдэг.",
+      "“DHH Law Mongolia” нь олон улсад үйл ажиллагаа явуулдаг, БНХАУ-ын томоохон хуулийн фирмүүдийн нэг “DHH Law”-ийн салбар байгууллага юм.\n\n“DHH Law” олон улсын хуулийн фирм нь 2010 онд үүсгэн байгуулагдсан бөгөөд одоогийн байдлаар Хойд Америк, Зүүн болон Зүүн Өмнөд Азийг хамарсан дэлхий даяар 50 гаруй салбар нэгжтэй, 2,000 гаруй мэргэшсэн хуульч, өмгөөлөгчтэйгээр үйл ажиллагаа явуулж байна.\n\n“DHH Law” нь “Мэргэжлийн ур чадвар, төвлөрөл, мэргэшсэн байдал, чин сэтгэлээсээ хандах” гэсэн философийг баримталж, үйлчлүүлэгчдийнхээ зорилго, хүсэл эрмэлзэлд төвлөрөн, тэдний сэтгэл ханамжийг эрхэмлэн ажилладаг. Бид нэр хүндтэй, өндөр чанартай үйлчилгээ үзүүлж, тогтвортой хөгжсөөр байна.",
     servicesK: "ЮУГААР ТУСЛАХ ВЭ",
     servicesH: "Хууль зүйн цогц дэмжлэг",
     serviceP:
       "Зөвлөх үйлчилгээ, баримт бичиг боловсруулах, маргаанд төлөөлөх болон бусад хууль зүйн туслалцаа.",
     lawyersK: "МАНАЙ БАГ",
-    lawyersH: "Туршлагатай баг, таны талд",
+    lawyersH: "Таны төлөө туршлагатай баг",
     lawyersP:
-      "Монгол дахь хуульч, зөвлөхүүд олон улсын DHH хуулийн сүлжээтэй хамтран ажилладаг. Багийн мэргэшил, туршлагатай танилцана уу.",
+      "Манайх салбартаа тэргүүлсэн, мэргэшсэн зөвлөхүүдтэйгээрээ үргэлж бахархдаг. Мөн хариуцсан ажлынхаа төлөө, үйлчлүүлэгчийнхээ эрх ашгийн төлөө тууштай ажиллах чадварлаг, шижигнэсэн залуу хуульч нартай билээ.",
     newsK: "МЭДЭЭ, МЭДЭЭЛЭЛ",
     newsH: "Хуулийн орчны шинэчлэл",
     contactK: "ХОЛБОО БАРИХ",
-    contactH: "Танд туслахад бэлэн.",
-    contactP: "Үр дүнтэй хамтын ажиллагааны эхлэлийг бидэнтэй тавиарай.",
+    contactH: (
+      <span className="pledge">
+        <span className="pledge-row">
+          <span className="pledge-big">Бид</span>
+          <span className="pledge-small">
+            ёс зүй
+            <br />
+            шударга ёс
+            <br />
+            тогтвортой байдлыг
+          </span>
+        </span>
+        <i className="pledge-italic">баримтлана</i>
+      </span>
+    ),
+
     chat: "DHH туслах",
     chatStart:
       "Сайн байна уу! Та ямар асуудлаар мэдээлэл авахыг хүсэж байна вэ?",
@@ -411,7 +425,8 @@ function App() {
   const messageEndRef = useRef<HTMLDivElement>(null);
   const t = copy[lang];
   useEffect(() => {
-    document.documentElement.lang = lang === "中文" ? "zh-CN" : lang.toLowerCase();
+    document.documentElement.lang =
+      lang === "中文" ? "zh-CN" : lang.toLowerCase();
     document.title = copy[lang].pageTitle;
     document
       .querySelector('meta[name="description"]')
@@ -438,7 +453,8 @@ function App() {
     if (chatOpen) chatInputRef.current?.focus();
   }, [chatOpen]);
   useEffect(() => {
-    if (messages.length) messageEndRef.current?.scrollIntoView({ block: "end" });
+    if (messages.length)
+      messageEndRef.current?.scrollIntoView({ block: "end" });
   }, [messages]);
   useEffect(() => {
     if (!menuOpen && !chatOpen) return;
@@ -476,6 +492,7 @@ function App() {
   const teamProfiles = [
     {
       name: "Batbayar Dash",
+      nameMN: "Батбаяр Даш",
       photo: "/team-batbayar.jpg",
       copy: {
         MN: {
@@ -500,19 +517,22 @@ function App() {
     },
     {
       name: "Battsengel Batdelger",
-      photo: null,
+      nameMN: "Батцэнгэл Батдэлгэр",
+      photo: "/team-battsengel.jpg",
       copy: {
         MN: {
           role: "Өмгөөлөгч, хуульч",
           bio: "Прокурор, шүүгчээр ажиллаж байсан туршлагатай. Эрүүгийн болон иргэний маргаанд хууль зүйн туслалцаа үзүүлдэг.",
           practice: "Эрүүгийн эрх зүй · Шүүхийн маргаан · Хөдөлмөрийн харилцаа",
-          background: "Шүүх, прокурорын байгууллагад ажиллаж, 2013 оноос өмгөөлөгчөөр ажилласан.",
+          background:
+            "Шүүх, прокурорын байгууллагад ажиллаж, 2013 оноос өмгөөлөгчөөр ажилласан.",
         },
         EN: {
           role: "Advocate and lawyer",
           bio: "A former prosecutor and judge who advises and represents clients in criminal and civil disputes.",
           practice: "Criminal law · Litigation · Employment matters",
-          background: "Worked in the courts and prosecution service; practising as an advocate since 2013.",
+          background:
+            "Worked in the courts and prosecution service; practising as an advocate since 2013.",
         },
         中文: {
           role: "律师、辩护律师",
@@ -524,19 +544,22 @@ function App() {
     },
     {
       name: "Batzorig Badam",
+      nameMN: "Батзориг Бадам",
       photo: "/team-batzorig.jpg",
       copy: {
         MN: {
           role: "Дарга · Хууль зүйн доктор, профессор",
           bio: "Эрүүгийн хэрэг хянан шийдвэрлэх ажиллагаа, нотлох баримтын онол, практикийн чиглэлээр судалгаа, сургалт явуулдаг.",
           practice: "Эрүүгийн эрх зүй · Нотлох баримт · Комплаенс",
-          background: "Цагдаа, авлигатай тэмцэх болон төрийн захиргааны байгууллагад удирдах албан тушаал хашиж байсан.",
+          background:
+            "Цагдаа, авлигатай тэмцэх болон төрийн захиргааны байгууллагад удирдах албан тушаал хашиж байсан.",
         },
         EN: {
           role: "Chairman · Doctor and Professor of Law",
           bio: "His academic and professional work focuses on criminal procedure and the theory and practice of evidence.",
           practice: "Criminal law · Evidence · Compliance",
-          background: "Held leadership roles in law enforcement, anti-corruption and public administration.",
+          background:
+            "Held leadership roles in law enforcement, anti-corruption and public administration.",
         },
         中文: {
           role: "主席 · 法学博士、教授",
@@ -548,19 +571,22 @@ function App() {
     },
     {
       name: "Erdenechimeg Jamsranjav",
-      photo: null,
+      nameMN: "Эрдэнэчимэг Жамсранжав",
+      photo: "/team-erdenechimeg.jpg",
       copy: {
         MN: {
           role: "Зөвлөх",
           bio: "Хууль зүй болон барилгын инженерийн боловсролтой. Шүүх, хувийн хэвшил, төрийн албаны сургалтын байгууллагад ажилласан.",
           practice: "Хууль зүйн зөвлөгөө · Барилга, инженерийн салбар",
-          background: "МУИС-ийн Хууль зүйн сургууль болон Эрхүү хотын Политехникийн дээд сургуульд суралцсан.",
+          background:
+            "МУИС-ийн Хууль зүйн сургууль болон Эрхүү хотын Политехникийн дээд сургуульд суралцсан.",
         },
         EN: {
           role: "Consultant",
           bio: "Has training in law and civil engineering, with experience in the courts, private sector and public-service training.",
           practice: "Legal advisory · Construction and engineering",
-          background: "Studied law at the National University of Mongolia and civil engineering in Irkutsk.",
+          background:
+            "Studied law at the National University of Mongolia and civil engineering in Irkutsk.",
         },
         中文: {
           role: "顾问",
@@ -572,19 +598,22 @@ function App() {
     },
     {
       name: "Yadam Batjargal",
+      nameMN: "Ядам Батжаргал",
       photo: "/team-batjargal.jpg",
       copy: {
         MN: {
           role: "Татварын зөвлөх · Хуульч, нягтлан бодогч",
           bio: "Татварын байгууллагад удирдах болон хяналт шалгалтын чиглэлээр олон жил ажилласан туршлагатай.",
           practice: "Татвар · Нягтлан бодох бүртгэл · Татварын удирдлага",
-          background: "Мэргэшсэн нягтлан бодогч; татварын зөвлөх болон хуульчийн боловсролтой.",
+          background:
+            "Мэргэшсэн нягтлан бодогч; татварын зөвлөх болон хуульчийн боловсролтой.",
         },
         EN: {
           role: "Tax consultant · Lawyer and accountant",
           bio: "Brings extensive experience in tax administration, including leadership and inspection roles in government.",
           practice: "Tax · Accounting · Tax administration",
-          background: "Qualified accountant with training in tax advisory and law.",
+          background:
+            "Qualified accountant with training in tax advisory and law.",
         },
         中文: {
           role: "税务顾问 · 律师、会计师",
@@ -596,19 +625,22 @@ function App() {
     },
     {
       name: "Bayaraa Tungalagnaran",
+      nameMN: "Баяраа Тунгалагнаран",
       photo: "/team-tungalagnaran.jpg",
       copy: {
         MN: {
           role: "Гүйцэтгэх захирал · Хуульч",
           bio: "Бизнесийн эрх зүй, комплаенс болон төрийн байгууллагын судалгааны ажилд төвлөрөн ажилладаг.",
           practice: "Компанийн эрх зүй · Комплаенс · Судалгаа",
-          background: "Хууль зүйн магистрын зэрэгтэй; бизнесийн болон захиргааны эрх зүйн судалгаа, сургалтын ажилд оролцсон.",
+          background:
+            "Хууль зүйн магистрын зэрэгтэй; бизнесийн болон захиргааны эрх зүйн судалгаа, сургалтын ажилд оролцсон.",
         },
         EN: {
           role: "Chief Executive Officer · Lawyer",
           bio: "Focuses on business law, compliance and research involving public institutions.",
           practice: "Corporate law · Compliance · Research",
-          background: "Holds a Master of Laws and has contributed to business and administrative law research and training.",
+          background:
+            "Holds a Master of Laws and has contributed to business and administrative law research and training.",
         },
         中文: {
           role: "首席执行官 · 律师",
@@ -620,19 +652,23 @@ function App() {
     },
     {
       name: "Dolgorsuren Tamir",
+      nameMN: "Долгорсүрэн Тамир",
       photo: "/team-dolgorsuren.jpg",
       copy: {
         MN: {
           role: "Говийн бүс хариуцсан захирал · Өмгөөлөгч",
           bio: "Мөрдөн шалгах байгууллагад ажиллаж байсан туршлагаа өмгөөлөл, бүс нутгийн хууль зүйн үйлчилгээнд ашигладаг.",
-          practice: "Эрүүгийн эрх зүй · Мөрдөн шалгах ажиллагаа · Бүс нутгийн үйлчилгээ",
-          background: "Монголын Цагдаагийн академи болон Орхон их сургуульд хууль зүйн боловсрол эзэмшсэн.",
+          practice:
+            "Эрүүгийн эрх зүй · Мөрдөн шалгах ажиллагаа · Бүс нутгийн үйлчилгээ",
+          background:
+            "Монголын Цагдаагийн академи болон Орхон их сургуульд хууль зүйн боловсрол эзэмшсэн.",
         },
         EN: {
           role: "Director for the Gobi Region · Advocate",
           bio: "Draws on prior investigative experience in advocacy and legal services for the Gobi region.",
           practice: "Criminal law · Investigations · Regional legal services",
-          background: "Studied law at the Mongolian Police Academy and Orkhon University.",
+          background:
+            "Studied law at the Mongolian Police Academy and Orkhon University.",
         },
         中文: {
           role: "戈壁地区负责人 · 辩护律师",
@@ -644,43 +680,51 @@ function App() {
     },
     {
       name: "Otgonbayar Lkhamsuren",
+      nameMN: "Отгонбаяр Лхамсүрэн",
       photo: "/team-otgonbayar.jpg",
       copy: {
         MN: {
           role: "Зөвлөх хуульч · Арбитрч, эвлэрүүлэн зуучлагч",
           bio: "Барилга, дэд бүтэц болон санхүүгийн зах зээлийн төсөлд хууль зүйн зөвлөгөө өгч, олон улсын арбитрын ажиллагаанд оролцдог.",
           practice: "Барилга, дэд бүтэц · Арбитр · Өрсөлдөөний эрх зүй",
-          background: "Эдинбургийн их сургуульд өрсөлдөөний эрх зүйн магистрын зэрэг хамгаалсан; хууль зүйн докторын хөтөлбөрт суралцаж байна.",
+          background:
+            "Эдинбургийн их сургуульд өрсөлдөөний эрх зүйн магистрын зэрэг хамгаалсан; хууль зүйн докторын хөтөлбөрт суралцаж байна.",
         },
         EN: {
           role: "Of Counsel · Arbitrator and mediator",
           bio: "Advises on construction, infrastructure and financial-market projects and serves in international arbitration.",
-          practice: "Construction and infrastructure · Arbitration · Competition law",
-          background: "Earned an LLM in Competition Law and Innovation at the University of Edinburgh; currently a PhD candidate in law.",
+          practice:
+            "Construction and infrastructure · Arbitration · Competition law",
+          background:
+            "Earned an LLM in Competition Law and Innovation at the University of Edinburgh; currently a PhD candidate in law.",
         },
         中文: {
           role: "顾问律师 · 仲裁员、调解员",
           bio: "为建设、基础设施及金融市场项目提供法律咨询，并参与国际仲裁。",
           practice: "建设与基础设施 · 仲裁 · 竞争法",
-          background: "获爱丁堡大学竞争法与创新法学硕士学位；现为法学博士候选人。",
+          background:
+            "获爱丁堡大学竞争法与创新法学硕士学位；现为法学博士候选人。",
         },
       },
     },
     {
       name: "Tamir Zorigt",
+      nameMN: "Тамир Зоригт",
       photo: "/team-tamir-zorigt.jpg",
       copy: {
         MN: {
           role: "Төвийн бүс хариуцсан захирал · Хуульч, өмгөөлөгч",
           bio: "Дотоод, гадаадын хөрөнгө оруулагчдад компанийн худалдан авалт, уул уурхай, эрчим хүч, дэд бүтцийн асуудлаар зөвлөгөө өгдөг.",
           practice: "M&A · Уул уурхай, эрчим хүч · Дэд бүтэц · Эрүүл мэнд",
-          background: "Хууль зүйн болон бизнесийн удирдлагын бакалаврын зэрэгтэй.",
+          background:
+            "Хууль зүйн болон бизнесийн удирдлагын бакалаврын зэрэгтэй.",
         },
         EN: {
           role: "Director for the Central Region · Lawyer and advocate",
           bio: "Advises domestic and international investors on acquisitions, mining, energy and infrastructure matters.",
           practice: "M&A · Mining and energy · Infrastructure · Healthcare",
-          background: "Holds bachelor’s degrees in law and business administration.",
+          background:
+            "Holds bachelor’s degrees in law and business administration.",
         },
         中文: {
           role: "中部地区负责人 · 律师、辩护律师",
@@ -691,68 +735,100 @@ function App() {
       },
     },
   ];
-  const serviceGroups = [
-    {
-      title:
-        lang === "MN"
-          ? "Компани ба зохицуулалт"
-          : lang === "EN"
-            ? "Corporate & compliance"
-            : "企业与合规",
-      indices: [0, 3, 12, 13],
-      image: "/service-corporate.png",
-    },
-    {
-      title:
-        lang === "MN"
-          ? "Гэрээ ба оюуны өмч"
-          : lang === "EN"
-            ? "Contracts & intellectual property"
-            : "合同与知识产权",
-      indices: [6, 14],
-      image: "/service-contract.png",
-    },
-    {
-      title:
-        lang === "MN"
-          ? "Маргаан ба авлага"
-          : lang === "EN"
-            ? "Disputes & debt recovery"
-            : "争议解决与债务追偿",
-      indices: [2, 4, 7],
-      image: "/service-dispute.png",
-    },
-    {
-      title:
-        lang === "MN"
-          ? "Хөдөлмөр ба ажлын байр"
-          : lang === "EN"
-            ? "Employment & workplace"
-            : "劳动关系与职场",
-      indices: [1, 9, 10],
-      image: "/handshaking.jpg",
-    },
-    {
-      title:
-        lang === "MN"
-          ? "Хөрөнгө оруулалт ба зөвлөгөө"
-          : lang === "EN"
-            ? "Investment & advisory"
-            : "投资与法律咨询",
-      indices: [5, 11],
-      image: "/service-advisory.png",
-    },
-    {
-      title:
-        lang === "MN"
-          ? "Виз ба зөвшөөрөл"
-          : lang === "EN"
-            ? "Visas & permits"
-            : "签证与许可",
-      indices: [8],
-      image: "/contact-proposal.png",
-    },
-  ];
+  const serviceGroups =
+    lang === "MN"
+      ? [
+          {
+            title: "ИРГЭДЭД ҮЗҮҮЛЭХ ХУУЛЬ ЗҮЙН ТУСЛАЛЦАА",
+            items: [
+              "Хууль зүйн зөвлөгөө өгөх, дүн шинжилгээ хийх",
+              "Гэр бүл цуцлуулах, гэр бүлийн маргаан, хүүхдийн тэтгэлэг тогтоолгох",
+              "Өв залгамжлалын харилцааг зохицуулах",
+              "Виз болон ажиллах зөвшөөрөл авахтай холбоотой эрх зүйн туслалцаа",
+            ],
+          },
+          {
+            title: "ШҮҮХ БОЛОН МАРГААН ШИЙДВЭРЛЭХ АЖИЛЛАГАА",
+            items: [
+              "Эрүү, иргэн, захиргаа, зөрчлийн хэрэг маргаанд төлөөлөгч, өмгөөлөгчөөр оролцох",
+              "Шүүхийн шийдвэр гүйцэтгэх ажиллагаанд төлөөлөх",
+              "Авлага барагдуулах үйлчилгээ",
+            ],
+          },
+          {
+            title: "КОМПАНИ, БИЗНЕСИЙН ЭРХ ЗҮЙН ҮЙЛЧИЛГЭЭ",
+            items: [
+              "Хуулийн этгээдийн бүх төрлийн бүртгэл",
+              "Компанийн засаглал",
+              "Хүний нөөцийн зөвлөх үйлчилгээ",
+              "Хөдөлмөрийн харилцааны баримт бичгийн эхийг боловсруулах, сургалт явуулах",
+              "Гэрээ хэлцлийн төсөл боловсруулах",
+              "Оюуны өмчийн бүртгэл",
+            ],
+          },
+        ]
+      : [
+          {
+            title:
+              lang === "MN"
+                ? "Компани ба зохицуулалт"
+                : lang === "EN"
+                  ? "Corporate & compliance"
+                  : "企业与合规",
+            indices: [0, 3, 12, 13],
+            image: "/service-corporate.png",
+          },
+          {
+            title:
+              lang === "MN"
+                ? "Гэрээ ба оюуны өмч"
+                : lang === "EN"
+                  ? "Contracts & intellectual property"
+                  : "合同与知识产权",
+            indices: [6, 14],
+            image: "/service-contract.png",
+          },
+          {
+            title:
+              lang === "MN"
+                ? "Маргаан ба авлага"
+                : lang === "EN"
+                  ? "Disputes & debt recovery"
+                  : "争议解决与债务追偿",
+            indices: [2, 4, 7],
+            image: "/service-dispute.png",
+          },
+          {
+            title:
+              lang === "MN"
+                ? "Хөдөлмөр ба ажлын байр"
+                : lang === "EN"
+                  ? "Employment & workplace"
+                  : "劳动关系与职场",
+            indices: [1, 9, 10],
+            image: "/",
+          },
+          {
+            title:
+              lang === "MN"
+                ? "Хөрөнгө оруулалт ба зөвлөгөө"
+                : lang === "EN"
+                  ? "Investment & advisory"
+                  : "投资与法律咨询",
+            indices: [5, 11],
+            image: "/service-advisory.png",
+          },
+          {
+            title:
+              lang === "MN"
+                ? "Виз ба зөвшөөрөл"
+                : lang === "EN"
+                  ? "Visas & permits"
+                  : "签证与许可",
+            indices: [8],
+            image: "/contact-proposal.png",
+          },
+        ];
   const jump = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
@@ -813,7 +889,13 @@ function App() {
           <nav
             className={menuOpen ? "nav open" : "nav"}
             id="primary-navigation"
-            aria-label={lang === "MN" ? "Үндсэн цэс" : lang === "EN" ? "Main navigation" : "主导航"}
+            aria-label={
+              lang === "MN"
+                ? "Үндсэн цэс"
+                : lang === "EN"
+                  ? "Main navigation"
+                  : "主导航"
+            }
           >
             {t.nav.map((n, i) => {
               const id = sectionIds[i];
@@ -834,7 +916,13 @@ function App() {
             <div
               className="langs"
               role="group"
-              aria-label={lang === "MN" ? "Хэл сонгох" : lang === "EN" ? "Choose language" : "选择语言"}
+              aria-label={
+                lang === "MN"
+                  ? "Хэл сонгох"
+                  : lang === "EN"
+                    ? "Choose language"
+                    : "选择语言"
+              }
             >
               {(["MN", "EN", "中文"] as Lang[]).map((l) => (
                 <button
@@ -848,7 +936,11 @@ function App() {
                 </button>
               ))}
             </div>
-            <button className="head-cta" onClick={() => jump("contact")} type="button">
+            <button
+              className="head-cta"
+              onClick={() => jump("contact")}
+              type="button"
+            >
               {t.contact}
               <span>↗</span>
             </button>
@@ -868,11 +960,19 @@ function App() {
               <h1>{t.title}</h1>
               <p>{t.intro}</p>
               <div className="hero-actions">
-                <button className="gold-button" onClick={() => jump("contact")} type="button">
+                <button
+                  className="gold-button"
+                  onClick={() => jump("contact")}
+                  type="button"
+                >
                   {t.contact}
                   <span>↗</span>
                 </button>
-                <button className="text-button" onClick={() => jump("about")} type="button">
+                <button
+                  className="text-button"
+                  onClick={() => jump("about")}
+                  type="button"
+                >
                   {t.about}
                   <span>↓</span>
                 </button>
@@ -922,50 +1022,66 @@ function App() {
                 <span />
                 {t.aboutK}
               </div>
-              <h2>{t.aboutH}</h2>
-              <p className="lead">{t.aboutP}</p>
-              <div className="about-links">
-                <button onClick={() => jump("services")}>
-                  <span className="link-icon">↗</span>
-                  <span>
-                    {t.org}
-                    <small>
+              <h1>{t.aboutH}</h1>
+              {t.aboutP.split("\n\n").map((paragraph, index) => (
+                <Fragment key={index}>
+                  <p className="lead">{paragraph}</p>
+                  {lang === "MN" && index === 0 && (
+                    <img
+                      className="about-stats-image"
+                      src="/tt.png"
+                      alt="DHH Law: 50 гаруй салбар, 2,000 гаруй хуульч, 20 гаруй бизнес төв"
+                    />
+                  )}
+                </Fragment>
+              ))}
+
+              {lang !== "MN" && (
+                <>
+                  <div className="about-links">
+                    <button onClick={() => jump("services")}>
+                      <span className="link-icon">↗</span>
+                      <span>
+                        {t.org}
+                        <small>
+                          {lang === "MN"
+                            ? "Бидний үнэт зүйл, зорилго"
+                            : lang === "EN"
+                              ? "Our values and approach"
+                              : "我们的价值观与理念"}
+                        </small>
+                      </span>
+                      <b>→</b>
+                    </button>
+                    <button onClick={() => jump("lawyers")}>
+                      <span className="link-icon">↗</span>
+                      <span>
+                        {t.human}
+                        <small>
+                          {lang === "MN"
+                            ? "Манай хуулийн баг"
+                            : lang === "EN"
+                              ? "Our legal team"
+                              : "我们的法律团队"}
+                        </small>
+                      </span>
+                      <b>→</b>
+                    </button>
+                  </div>
+                  <div className="network-note">
+                    <h3>
                       {lang === "MN"
-                        ? "Бидний үнэт зүйл, зорилго"
+                        ? "Олон улсын хамтын ажиллагаа"
                         : lang === "EN"
-                          ? "Our values and approach"
-                          : "我们的价值观与理念"}
-                    </small>
-                  </span>
-                  <b>→</b>
-                </button>
-                <button onClick={() => jump("lawyers")}>
-                  <span className="link-icon">↗</span>
-                  <span>
-                    {t.human}
-                    <small>
-                      {lang === "MN"
-                        ? "Манай хуулийн баг"
-                        : lang === "EN"
-                          ? "Our legal team"
-                          : "我们的法律团队"}
-                    </small>
-                  </span>
-                  <b>→</b>
-                </button>
-              </div>
-              <div className="network-note">
-                <h3>
-                  {lang === "MN"
-                    ? "Олон улсын хамтын ажиллагаа"
-                    : lang === "EN"
-                      ? "International collaboration"
-                      : "国际合作网络"}
-                </h3>
-                <p>{t.network}</p>
-                <div className="value-line">{t.values}</div>
-                <div className="language-line">{t.languages}</div>
-              </div>
+                          ? "International collaboration"
+                          : "国际合作网络"}
+                    </h3>
+                    <p>{t.network}</p>
+                    <div className="value-line">{t.values}</div>
+                    <div className="language-line">{t.languages}</div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </section>
@@ -981,56 +1097,26 @@ function App() {
               </div>
               <p>{t.serviceP}</p>
             </div>
-            <div className="contract-callout">
-              <div>
-                <span className="callout-label">
-                  {lang === "MN"
-                    ? "ГЭРЭЭНИЙ ТӨСӨЛ · ХЯНАН САЙЖРУУЛАХ"
-                    : lang === "EN"
-                      ? "CONTRACT DRAFTING · REVIEW"
-                      : "合同起草 · 审查"}
-                </span>
-                <h3>
-                  {lang === "MN"
-                    ? "Гэрээгээ итгэлтэй боловсруулаарай."
-                    : lang === "EN"
-                      ? "Draft and refine contracts with confidence."
-                      : "让合同起草与审查更安心。"}
-                </h3>
-                <p>
-                  {lang === "MN"
-                    ? "Гадаадын хөрөнгө оруулалттай компаниудад зориулан Монгол-Хятад, Монгол-Англи, Монгол-Солонгос, Монгол-Орос зэрэг хэл дээр боловсруулах боломжтой."
-                    : lang === "EN"
-                      ? "Contract drafting and review for foreign-invested businesses, including Mongolian-Chinese, Mongolian-English, Mongolian-Korean and Mongolian-Russian."
-                      : "为外商投资企业提供合同起草及审查服务，支持蒙古语与中文、英语、韩语、俄语等语言。"}
-                </p>
-              </div>
-              <button className="callout-call" onClick={() => jump("contact")}>
-                {lang === "MN"
-                  ? "ХОЛБОГДОХ"
-                  : lang === "EN"
-                    ? "CALL US"
-                    : "致电咨询"}{" "}
-                ↗<small>7011 8688</small>
-              </button>
-            </div>
             <div className="service-groups">
               {serviceGroups.map((group, i) => (
                 <article className="service-group-card" key={group.title}>
-                  <div className="service-group-image">
-                    <img src={group.image} alt={group.title} loading="lazy" />
+                  <div className="service-group-heading">
                     <span className="service-group-number">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3>{group.title}</h3>
                   </div>
                   <div className="service-group-list">
-                    {group.indices.map((serviceIndex) => (
-                      <button
-                        key={t.services[serviceIndex]}
-                        onClick={() => jump("contact")}
-                      >
-                        <span>{t.services[serviceIndex]}</span>
+                    {(
+                      (group as { items?: string[]; indices?: number[] })
+                        .items ??
+                      (group as { indices?: number[] }).indices?.map(
+                        (serviceIndex) => t.services[serviceIndex],
+                      ) ??
+                      []
+                    ).map((service) => (
+                      <button key={service} onClick={() => jump("contact")}>
+                        <span>{service}</span>
                         <b aria-hidden="true">↗</b>
                       </button>
                     ))}
@@ -1038,23 +1124,25 @@ function App() {
                 </article>
               ))}
             </div>
-            <div className="debt-callout">
-              <b>
-                {lang === "MN"
-                  ? "Авлага барагдуулах хууль зүйн туслалцаа хэрэгтэй юу?"
-                  : lang === "EN"
-                    ? "Need legal assistance with debt recovery?"
-                    : "需要应收账款追偿法律协助吗？"}
-              </b>
-              <span>
-                {lang === "MN"
-                  ? "Бидэнтэй холбогдоорой."
-                  : lang === "EN"
-                    ? "Contact our team."
-                    : "欢迎联系我们。"}
-              </span>
-              <a href="tel:70118688">7011 8688 ↗</a>
-            </div>
+            {lang !== "MN" && (
+              <div className="debt-callout">
+                <b>
+                  {lang === "MN"
+                    ? "Авлага барагдуулах хууль зүйн туслалцаа хэрэгтэй юу?"
+                    : lang === "EN"
+                      ? "Need legal assistance with debt recovery?"
+                      : "需要应收账款追偿法律协助吗？"}
+                </b>
+                <span>
+                  {lang === "MN"
+                    ? "Бидэнтэй холбогдоорой."
+                    : lang === "EN"
+                      ? "Contact our team."
+                      : "欢迎联系我们。"}
+                </span>
+                <a href="tel:70118688">7011 8688 ↗</a>
+              </div>
+            )}
           </div>
         </section>
         <section className="practice-values section">
@@ -1077,13 +1165,6 @@ function App() {
                       : "全方位维护您的权益。"}
                 </h2>
               </div>
-              <p>
-                {lang === "MN"
-                  ? "Хувь хүн, байгууллагад зориулсан мэргэжлийн хууль зүйн туслалцаа."
-                  : lang === "EN"
-                    ? "Legal support for individuals and organizations."
-                    : "为个人及机构提供法律支持。"}
-              </p>
             </div>
             <div className="benefit-grid">
               <article>
@@ -1159,22 +1240,6 @@ function App() {
                 </small>
               </article>
             </div>
-            <div className="experience-note">
-              <b>
-                {lang === "MN"
-                  ? "25–40 жилийн туршлагатай хуульч, зөвлөх мэргэжилтнүүдтэй баг."
-                  : lang === "EN"
-                    ? "A team including lawyers with up to 25 years and advisers and specialists with up to 40 years of experience."
-                    : "团队律师从业经验最长25年，顾问及专业人士经验最长40年。"}
-              </b>
-              <span>
-                {lang === "MN"
-                  ? "Нийтэд зориулсан мэдээлэлд үндэслэв; хуульч тус бүрийн намтрыг тусад нь танилцуулна."
-                  : lang === "EN"
-                    ? "Based on the supplied firm profile; individual lawyer biographies will be listed separately."
-                    : "根据所提供的机构简介；律师个人履历另行介绍。"}
-              </span>
-            </div>
           </div>
         </section>
         <section className="lawyers section" id="lawyers">
@@ -1196,7 +1261,7 @@ function App() {
                 </button>
               </div>
               <div className="team-photo-panel">
-                <img src="/team-proposal.png" alt="DHH Law Mongolia team" />
+                <img src="/" alt="DHH Law Mongolia team" />
                 <div className="team-photo-caption">
                   <span>DHH LAW MONGOLIA</span>
                   <b>
@@ -1223,6 +1288,8 @@ function App() {
               <div className="team-profile-grid">
                 {teamProfiles.map((profile, index) => {
                   const profileCopy = profile.copy[lang];
+                  const profileName =
+                    lang === "MN" ? profile.nameMN : profile.name;
                   return (
                     <article className="team-profile" key={profile.name}>
                       <div className="team-profile-top">
@@ -1235,12 +1302,12 @@ function App() {
                         {profile.photo ? (
                           <img
                             src={profile.photo}
-                            alt={profile.name}
+                            alt={profileName}
                             loading="lazy"
                           />
                         ) : (
                           <span aria-hidden="true">
-                            {profile.name
+                            {profileName
                               .split(" ")
                               .map((part) => part[0])
                               .join("")}
@@ -1248,7 +1315,7 @@ function App() {
                         )}
                       </div>
                       <div className="profile-content">
-                        <h4>{profile.name}</h4>
+                        <h4>{profileName}</h4>
                         <p className="profile-role">{profileCopy.role}</p>
                         <p className="profile-bio">{profileCopy.bio}</p>
                         <dl>
@@ -1261,7 +1328,7 @@ function App() {
                             <dd>{profileCopy.background}</dd>
                           </div>
                         </dl>
-                        </div>
+                      </div>
                     </article>
                   );
                 })}
@@ -1341,110 +1408,120 @@ function App() {
         </section>
         <section className="contact section" id="contact">
           <div className="wrap contact-grid">
-            <div>
+            {/* LEFT: Direct contact */}
+            <div className="contact-main">
               <div className="eyebrow light">
                 <span />
                 {t.contactK}
               </div>
+
               <h2>{t.contactH}</h2>
-              <p>{t.contactP}</p>
-              <a className="phone" href="tel:70118688">
-                +976 7011 8688 <span>↗</span>
-              </a>
-              <div className="phone-list">
-                {t.phones.slice(1).map((p) => (
-                  <a key={p} href={`tel:${p.replaceAll(" ", "")}`}>
-                    +976 {p}
-                  </a>
-                ))}
-              </div>
-              <div className="social-link">
-                <a href="mailto:dhhmongolia.fr@gmail.com">
-                  dhhmongolia.fr@gmail.com ↗
+
+              <div className="contact-primary">
+                <small>
+                  {lang === "MN"
+                    ? "ШУУД ХОЛБОГДОХ"
+                    : lang === "EN"
+                      ? "CALL US DIRECTLY"
+                      : "直接联系我们"}
+                </small>
+
+                <a className="contact-main-phone" href="tel:+97670118688">
+                  +976 7011 8688
+                  <span>↗</span>
                 </a>
+
+                {t.phones.slice(1).length > 0 && (
+                  <div className="contact-extra-phones">
+                    {t.phones.slice(1).map((p) => (
+                      <a key={p} href={`tel:+976${p.replace(/\D/g, "")}`}>
+                        +976 {p}
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                <div className="contact-location-inline">
+                  <span className="contact-location-icon" aria-hidden="true">
+                    ⌖
+                  </span>
+                  <div>
+                    <small>
+                      {lang === "MN"
+                        ? "ОФФИСЫН ХАЯГ"
+                        : lang === "EN"
+                          ? "OFFICE LOCATION"
+                          : "办公地址"}
+                    </small>
+                    <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                      {t.location}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <p>{t.hours}</p>
+                    <a className="contact-directions" href={mapUrl} target="_blank" rel="noopener noreferrer">
+                      {lang === "MN"
+                        ? "Google Maps дээр байршил харах"
+                        : lang === "EN"
+                          ? "Get directions"
+                          : "在 Google 地图中查看"}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="contact-channels">
+                <a className="contact-channel" href={`mailto:${t.email}`}>
+                  <span className="contact-channel-icon">✉</span>
+                  <span>
+                    <small>
+                      {lang === "MN"
+                        ? "И-МЭЙЛ"
+                        : lang === "EN"
+                          ? "EMAIL"
+                          : "电子邮箱"}
+                    </small>
+                    <strong>{t.email}</strong>
+                  </span>
+                  <span className="contact-arrow">↗</span>
+                </a>
+
                 <a
+                  className="contact-channel"
                   href="https://www.facebook.com/profile.php?id=61557382438558"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Facebook ↗
+                  <span className="contact-channel-icon">f</span>
+                  <span>
+                    <small>
+                      {lang === "MN"
+                        ? "СОШИАЛ ХУУДАС"
+                        : lang === "EN"
+                          ? "FOLLOW US"
+                          : "社交媒体"}
+                    </small>
+                    <strong>Facebook</strong>
+                  </span>
+                  <span className="contact-arrow">↗</span>
                 </a>
               </div>
-              <div className="wechat-line">
+
+              <div className="contact-wechat">
                 <img src="/wechat-qr.png" alt="WeChat QR code" />
-                <span>WeChat</span>
+                <div>
+                  <strong>WeChat</strong>
+                  <small>
+                    {lang === "MN"
+                      ? "QR код уншуулж холбогдоно уу"
+                      : lang === "EN"
+                        ? "Scan to connect with us"
+                        : "扫描二维码联系我们"}
+                  </small>
+                </div>
               </div>
             </div>
-            <div className="contact-card">
-              <div className="contact-row">
-                <span>01</span>
-                <div>
-                  <small>
-                    {lang === "MN" ? "УТАС" : lang === "EN" ? "PHONE" : "电话"}
-                  </small>
-                  {t.phones.map((p) => (
-                    <a key={p} href={`tel:${p.replaceAll(" ", "")}`}>
-                      {p}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              <div className="contact-row">
-                <span>02</span>
-                <div>
-                  <small>
-                    {lang === "MN"
-                      ? "И-МЭЙЛ"
-                      : lang === "EN"
-                        ? "EMAIL"
-                        : "电子邮箱"}
-                  </small>
-                  <a href={`mailto:${t.email}`}>{t.email}</a>
-                </div>
-              </div>
-              <div className="contact-row">
-                <span>03</span>
-                <div>
-                  <small>
-                    {lang === "MN"
-                      ? "ХАЯГ"
-                      : lang === "EN"
-                        ? "LOCATION"
-                        : "地址"}
-                  </small>
-                  <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                    {t.location} ↗
-                  </a>
-                </div>
-              </div>
-              <div className="contact-row">
-                <span>04</span>
-                <div>
-                  <small>
-                    {lang === "MN"
-                      ? "ЦАГИЙН ХУВААРЬ"
-                      : lang === "EN"
-                        ? "OFFICE HOURS"
-                        : "工作时间"}
-                  </small>
-                  <p>{t.hours}</p>
-                </div>
-              </div>
-              <a
-                className="map-link"
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="map-pin">⌖</span>
-                {lang === "MN"
-                  ? "Google Maps дээр харах"
-                  : lang === "EN"
-                    ? "View on Google Maps"
-                    : "在 Google 地图上查看"}
-                <b>↗</b>
-              </a>
-            </div>
+
           </div>
         </section>
       </main>
@@ -1458,7 +1535,13 @@ function App() {
           </a>
           <nav
             className="footer-nav"
-            aria-label={lang === "MN" ? "Хөл хэсгийн цэс" : lang === "EN" ? "Footer navigation" : "页脚导航"}
+            aria-label={
+              lang === "MN"
+                ? "Хөл хэсгийн цэс"
+                : lang === "EN"
+                  ? "Footer navigation"
+                  : "页脚导航"
+            }
           >
             {t.nav.map((label, index) => (
               <a key={sectionIds[index]} href={`#${sectionIds[index]}`}>
@@ -1520,7 +1603,12 @@ function App() {
               ×
             </button>
           </div>
-          <div className="chat-body" role="log" aria-live="polite" aria-relevant="additions text">
+          <div
+            className="chat-body"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+          >
             <div className="bot-msg">{t.chatStart}</div>
             <p className="chat-disclaimer" id="dhh-chat-disclaimer">
               {t.chatDisclaimer}

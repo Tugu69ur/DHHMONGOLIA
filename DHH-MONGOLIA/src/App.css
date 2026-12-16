@@ -1,15 +1,15 @@
 :root {
   color-scheme: light;
-  --forest: #173a31;
-  --forest-deep: #102820;
-  --forest-soft: #285044;
-  --ink: #202c26;
-  --muted: #66716b;
+  --forest: #1769aa;
+  --forest-deep: #082b55;
+  --forest-soft: #2386c3;
+  --ink: #183249;
+  --muted: #587084;
   --ivory: #f5f3ed;
   --paper: #fffefa;
   --line: #deded5;
-  --gold: #b99b68;
-  --gold-light: #e4cfaa;
+  --gold: #62c8f3;
+  --gold-light: #a9e5ff;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Aptos", "Segoe UI", Arial, "Noto Sans", sans-serif;
   --wrap: 1240px;
@@ -273,7 +273,7 @@ input:focus-visible {
   min-height: 590px;
   height: min(690px, calc(100svh - 117px));
   overflow: hidden;
-  background: var(--forest-deep);
+  background: linear-gradient(118deg, #062b58 0%, #075fa9 52%, #26a6e0 100%);
   color: #fffefa;
 }
 
@@ -286,20 +286,18 @@ input:focus-visible {
 
 .hero-photo {
   background-image:
-    linear-gradient(90deg, rgba(16, 40, 32, 0.62), rgba(16, 40, 32, 0.08) 74%),
-    url("/hero-proposal.png");
+    linear-gradient(90deg, rgba(6, 43, 88, 0.32), rgba(7, 95, 169, 0.02) 74%);
   background-position: center 52%;
   background-size: cover;
 }
 
 .hero-shade {
   background: linear-gradient(
-    90deg,
-    #102820 0%,
-    rgba(16, 40, 32, 0.97) 29%,
-    rgba(16, 40, 32, 0.77) 48%,
-    rgba(16, 40, 32, 0.12) 82%,
-    rgba(16, 40, 32, 0.05) 100%
+    105deg,
+    rgba(5, 36, 78, 0.98) 0%,
+    rgba(5, 83, 151, 0.88) 46%,
+    rgba(13, 130, 198, 0.38) 76%,
+    rgba(98, 200, 243, 0.12) 100%
   );
 }
 
@@ -322,7 +320,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #737f76;
+  color: #5d8091;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -338,7 +336,7 @@ input:focus-visible {
 }
 
 .eyebrow.light {
-  color: #d3d8d1;
+  color: #d3e9f1;
 }
 
 .hero h1 {
@@ -357,8 +355,9 @@ input:focus-visible {
   font-family: var(--serif);
   font-weight: 400;
 }
-
 .pledge {
+  /* One size controls everything, so the proportions never drift */
+  font-size: clamp(12px, 4.2vw, 22px);
   display: inline-block;
   max-width: 100%;
 }
@@ -366,22 +365,24 @@ input:focus-visible {
 .pledge-row {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 23px);
+  gap: 0.7em;
+  margin-right: 3em; /* lets the italic line stick out to the right */
 }
 
 .pledge-big {
   flex: 0 0 auto;
   font-family: var(--sans);
-  font-size: clamp(68px, 8.4vw, 112px);
+  font-size: 4.3em; /* about the height of the 3 lines */
   font-weight: 800;
-  letter-spacing: -0.085em;
-  line-height: 0.92;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-transform: uppercase; /* Бид → БИД */
 }
 
 .pledge-small {
   color: #fffefa;
   font-family: var(--sans);
-  font-size: clamp(15px, 1.8vw, 22px);
+  font-size: 1em;
   font-weight: 700;
   letter-spacing: 0.035em;
   line-height: 1.18;
@@ -392,15 +393,15 @@ input:focus-visible {
 
 .pledge-italic {
   display: block;
-  margin-top: 8px;
+  margin-top: 0.05em;
   color: #e1cda9;
-  font-size: clamp(28px, 3.2vw, 43px);
-  font-style: italic;
+  font-size: 1.95em;
   font-weight: 400;
+  font-style: italic;
   line-height: 1.1;
   text-align: right;
+  margin-top: -16px;
 }
-
 .hero-copy > p {
   max-width: 505px;
   margin: 0;
@@ -418,18 +419,18 @@ input:focus-visible {
 }
 
 .gold-button {
-  border-color: #d3b77f;
-  background: #d3b77f;
-  color: #19362d;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #173747;
 }
 
 .gold-button span {
-  color: #19362d;
+  color: #173747;
 }
 
 .gold-button:hover {
-  border-color: #e3c995;
-  background: #e3c995;
+  border-color: var(--gold-light);
+  background: var(--gold-light);
 }
 
 .text-button {
@@ -557,7 +558,7 @@ input:focus-visible {
   inset: 0 42px 38px 0;
   background-image:
     linear-gradient(0deg, rgba(20, 43, 34, 0.2), rgba(20, 43, 34, 0.02)),
-    url("/handshaking.jpg");
+    url("/");
   background-position: center;
   background-size: cover;
 }
@@ -617,7 +618,7 @@ input:focus-visible {
 .lawyer-copy h2,
 .contact h2 {
   margin: 18px 0;
-  color: #24372d;
+  color: #12649b;
   font-family: var(--serif);
   font-size: clamp(35px, 4vw, 50px);
   font-weight: 400;
@@ -635,6 +636,14 @@ input:focus-visible {
   color: #5e6a62;
   font-size: 16px;
   line-height: 1.85;
+  white-space: pre-line;
+}
+
+.about-stats-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
 }
 
 .about-links {
@@ -651,11 +660,13 @@ input:focus-visible {
   border: 0;
   border-bottom: 1px solid var(--line);
   background: transparent;
-  color: #293a30;
+  color: #2e5467;
   font-size: 14px;
   font-weight: 650;
   text-align: left;
-  transition: padding 160ms ease, color 160ms ease;
+  transition:
+    padding 160ms ease,
+    color 160ms ease;
 }
 
 .about-links button:hover {
@@ -745,6 +756,7 @@ input:focus-visible {
 
 .section-heading h2 {
   margin: 14px 0 0;
+  color: #12649b;
 }
 
 .section-heading > p {
@@ -824,7 +836,9 @@ input:focus-visible {
   overflow: hidden;
   border: 1px solid #e3e1d9;
   background: var(--paper);
-  transition: box-shadow 180ms ease, transform 180ms ease;
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .service-group-card:hover {
@@ -839,14 +853,18 @@ input:focus-visible {
   height: 204px;
   overflow: hidden;
   padding: 20px 22px;
-  background: #314b3f;
+  background: #145f98;
   color: #fffefa;
 }
 
 .service-group-image::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(12, 31, 23, 0.08) 12%, rgba(12, 31, 23, 0.8) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(12, 31, 23, 0.08) 12%,
+    rgba(12, 31, 23, 0.8) 100%
+  );
   content: "";
 }
 
@@ -874,14 +892,24 @@ input:focus-visible {
   top: 15px;
   left: 16px;
   padding: 5px 8px;
-  background: rgba(17, 39, 29, 0.78);
+  background: rgba(20, 59, 78, 0.88);
   color: #e6d2aa;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
 
-.service-group-image h3 {
+.service-group-heading {
+  position: relative;
+  display: flex;
+  min-height: 120px;
+  align-items: flex-end;
+  padding: 50px 18px 18px;
+  background: #145f98;
+  color: #fffefa;
+}
+
+.service-group-heading h3 {
   max-width: 96%;
   margin: 0;
   color: #fffefa;
@@ -906,7 +934,7 @@ input:focus-visible {
   border: 0;
   border-bottom: 1px solid #e8e6df;
   background: transparent;
-  color: #405047;
+  color: #36596a;
   font-size: 13px;
   line-height: 1.5;
   text-align: left;
@@ -983,14 +1011,14 @@ input:focus-visible {
 }
 
 .benefit-grid article > span {
-  color: #987c4d;
+  color: #1681bd;
   font-family: var(--serif);
   font-size: 15px;
 }
 
 .benefit-grid h3 {
   margin: 19px 0 11px;
-  color: #293c31;
+  color: #12649b;
   font-family: var(--serif);
   font-size: 22px;
   font-weight: 400;
@@ -1117,7 +1145,7 @@ input:focus-visible {
   flex-direction: column;
   gap: 5px;
   padding: 48px 24px 20px;
-  background: linear-gradient(0deg, rgba(9, 28, 21, 0.88), transparent);
+  background: linear-gradient(0deg, rgba(18, 57, 77, 0.88), transparent);
   color: #fffefa;
 }
 
@@ -1128,6 +1156,7 @@ input:focus-visible {
 }
 
 .team-photo-caption b {
+  color: #a9e5ff;
   font-family: var(--serif);
   font-size: 21px;
   font-weight: 400;
@@ -1149,7 +1178,7 @@ input:focus-visible {
 
 .team-directory-heading h3 {
   margin: 13px 0 0;
-  color: #fffefa;
+  color: #d4eff7;
   font-family: var(--serif);
   font-size: clamp(30px, 3.5vw, 43px);
   font-weight: 400;
@@ -1177,7 +1206,9 @@ input:focus-visible {
   background: #f8f7f1;
   color: #293a30;
   box-shadow: 0 12px 30px rgba(5, 22, 15, 0.16);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .team-profile:hover {
@@ -1206,11 +1237,20 @@ input:focus-visible {
 .profile-photo-placeholder {
   position: relative;
   display: grid;
-  height: 188px;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 14px;
   overflow: hidden;
   place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 14px rgba(20, 43, 34, 0.12);
   background:
-    radial-gradient(ellipse at 76% 10%, rgba(255, 255, 255, 0.7), transparent 36%),
+    radial-gradient(
+      ellipse at 76% 10%,
+      rgba(255, 255, 255, 0.7),
+      transparent 36%
+    ),
     linear-gradient(135deg, #e4e5dc, #cbd4cc 55%, #eee9dd);
   color: #40584a;
 }
@@ -1255,7 +1295,7 @@ input:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
+  object-position: center center;
 }
 
 .profile-content {
@@ -1264,7 +1304,7 @@ input:focus-visible {
 
 .profile-content h4 {
   margin: 0 0 5px;
-  color: #273a2f;
+  color: #12649b;
   font-family: var(--serif);
   font-size: 21px;
   font-weight: 400;
@@ -1329,9 +1369,12 @@ input:focus-visible {
   border: 1px solid #d3d0c5;
   border-radius: 50%;
   background: transparent;
-  color: #8d7449;
+  color: #1676b2;
   font-size: 17px;
-  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .round-link:hover {
@@ -1353,8 +1396,8 @@ input:focus-visible {
   position: relative;
   min-height: 360px;
   background-image:
-    linear-gradient(130deg, rgba(16, 40, 32, 0.56), rgba(16, 40, 32, 0.2)),
-    url("/team-proposal.png");
+    linear-gradient(130deg, rgba(5, 36, 78, 0.84), rgba(13, 130, 198, 0.62)),
+    url("/");
   background-position: center;
   background-size: cover;
 }
@@ -1363,7 +1406,7 @@ input:focus-visible {
   position: absolute;
   top: 50%;
   left: 50%;
-  color: #e6d5b4;
+  color: #a9e5ff;
   font-family: var(--serif);
   font-size: 54px;
   letter-spacing: 0.14em;
@@ -1382,7 +1425,7 @@ input:focus-visible {
   position: absolute;
   bottom: 19px;
   left: 22px;
-  color: #f0eee5;
+  color: #d8f5ff;
   font-size: 9px;
   letter-spacing: 0.18em;
 }
@@ -1401,7 +1444,7 @@ input:focus-visible {
 
 .news-text h3 {
   margin: 16px 0 10px;
-  color: #293b30;
+  color: #12649b;
   font-family: var(--serif);
   font-size: clamp(24px, 2.6vw, 32px);
   font-weight: 400;
@@ -1425,7 +1468,7 @@ input:focus-visible {
 .news-sources a {
   padding-bottom: 5px;
   border-bottom: 1px solid #c7c2b5;
-  color: #395344;
+  color: #1769aa;
   font-size: 11px;
   font-weight: 650;
 }
@@ -1458,14 +1501,228 @@ input:focus-visible {
 .contact-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  align-items: center;
-  gap: clamp(46px, 8vw, 110px);
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 0;
+}
+
+.contact-main {
+  width: min(100%, 920px);
+  margin-inline: auto;
 }
 
 .contact h2 {
+  margin: 22px 0 30px;
   color: #fffefa;
   font-size: clamp(40px, 4.5vw, 58px);
+}
+
+.contact h2 .pledge {
+  font-size: clamp(13px, 1.65vw, 20px);
+}
+
+.contact-primary {
+  padding: 22px 0 20px;
+  border-top: 1px solid rgba(232, 220, 195, 0.22);
+  border-bottom: 1px solid rgba(232, 220, 195, 0.22);
+}
+
+.contact-primary > small,
+.contact-channel small,
+.contact-info-block small {
+  display: block;
+  color: #b4c0b7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.contact-main-phone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  color: #f0d7a7;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.1vw, 42px);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.contact-main-phone span,
+.contact-arrow {
+  color: #d4b87e;
+  font-family: var(--sans);
+  font-size: 16px;
+  transition: transform 160ms ease;
+}
+
+.contact-main-phone:hover span,
+.contact-channel:hover .contact-arrow {
+  transform: translate(3px, -3px);
+}
+
+.contact-extra-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 12px;
+}
+
+.contact-extra-phones a {
+  color: #d0d9d2;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.contact-extra-phones a:hover {
+  color: #fffefa;
+}
+
+.contact-location-inline {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(232, 220, 195, 0.15);
+}
+
+.contact-location-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(212, 184, 126, 0.45);
+  border-radius: 50%;
+  color: #e6d2aa;
+  font-size: 16px;
+}
+
+.contact-location-inline small {
+  display: block;
+  margin-bottom: 6px;
+  color: #b4c0b7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.contact-location-inline a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #f5f3eb;
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.contact-location-inline a:hover {
+  color: #f0d7a7;
+}
+
+.contact-location-inline a span {
+  color: #d4b87e;
+}
+
+.contact-location-inline p {
+  margin: 4px 0 0;
+  color: #aebbb2;
+  font-size: 11px;
+}
+
+.contact-location-inline a.contact-directions {
+  margin-top: 8px;
+  color: #e6d2aa;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.contact-channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.contact-channel {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 12px;
+  border: 1px solid rgba(226, 225, 207, 0.15);
+  background: rgba(255, 255, 255, 0.035);
+  color: #fffefa;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.contact-channel:hover {
+  border-color: rgba(212, 184, 126, 0.55);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.contact-channel-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(212, 184, 126, 0.45);
+  border-radius: 50%;
+  color: #e6d2aa;
+  font-size: 15px;
+}
+
+.contact-channel small {
+  margin-bottom: 5px;
+  font-size: 8px;
+}
+
+.contact-channel strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #f5f3eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact-wechat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  color: #f5f3eb;
+}
+
+.contact-wechat img {
+  width: 86px;
+  height: 86px;
+  padding: 5px;
+  border-radius: 3px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.contact-wechat strong,
+.contact-wechat small {
+  display: block;
+}
+
+.contact-wechat strong {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.contact-wechat small {
+  margin-top: 5px;
+  color: #b4c0b7;
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 .contact-grid > div:first-child > p {
@@ -1537,10 +1794,121 @@ input:focus-visible {
 }
 
 .contact-card {
-  padding: 22px 32px 19px;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: clamp(26px, 4vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   background: #f6f4ed;
   color: #27392f;
-  box-shadow: 0 18px 48px rgba(3, 17, 11, 0.22);
+  box-shadow: 0 24px 70px rgba(3, 17, 11, 0.25);
+}
+
+.contact-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #deded5;
+  color: #58675c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.contact-card-mark {
+  color: #9b8052;
+  font-size: 20px;
+}
+
+.contact-info-block {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 13px;
+  padding: 24px 0;
+  border-bottom: 1px solid #deded5;
+}
+
+.contact-info-number {
+  color: #a18659;
+  font-family: var(--serif);
+  font-size: 14px;
+}
+
+.contact-info-block small {
+  margin-bottom: 9px;
+  color: #79847b;
+  font-size: 9px;
+}
+
+.contact-info-block a,
+.contact-info-block p {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  color: #2d5366;
+  font-size: 14px;
+  line-height: 1.7;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-info-block a:hover {
+  color: #8d7043;
+}
+
+.contact-info-block a span {
+  flex: 0 0 auto;
+  color: #9b8052;
+}
+
+.contact-map-button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: auto;
+  padding: 16px 0 2px;
+  color: #344a3b;
+  font-size: 12px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.contact-map-button:hover {
+  color: #8d7043;
+}
+
+.contact-map-button > span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9e5da;
+  color: #617366;
+  font-size: 17px;
+}
+
+.contact-map-button b {
+  margin-left: auto;
+  color: #9b8052;
+}
+
+.contact-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid #deded5;
+  color: #8a948b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .contact-row {
@@ -1619,7 +1987,7 @@ input:focus-visible {
 }
 
 footer {
-  background: #0c211a;
+  background: #153747;
   color: #c3cdc5;
 }
 
@@ -1699,9 +2067,11 @@ footer {
   border: 1px solid #d0b47c;
   border-radius: 50%;
   background: #d2b77f;
-  color: #19382f;
+  color: #173747;
   box-shadow: 0 8px 25px rgba(8, 29, 20, 0.22);
-  transition: transform 160ms ease, background 160ms ease;
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
 }
 
 .chat-fab:hover {
@@ -2002,7 +2372,12 @@ footer {
   }
 
   .hero-shade {
-    background: linear-gradient(90deg, rgba(16, 40, 32, 0.97), rgba(16, 40, 32, 0.78) 58%, rgba(16, 40, 32, 0.45));
+    background: linear-gradient(
+      90deg,
+      rgba(5, 36, 78, 0.97),
+      rgba(5, 83, 151, 0.88) 58%,
+      rgba(13, 130, 198, 0.5)
+    );
   }
 
   .hero-content {
@@ -2089,8 +2464,8 @@ footer {
     gap: 15px;
   }
 
-  .service-group-image {
-    height: 180px;
+  .service-group-heading {
+    min-height: 110px;
   }
 
   .service-group-list {
@@ -2151,7 +2526,7 @@ footer {
   }
 
   .profile-photo-placeholder {
-    height: 175px;
+    height: 148px;
   }
 
   .news-feature {
@@ -2409,8 +2784,8 @@ footer {
     gap: 14px;
   }
 
-  .service-group-image {
-    height: 175px;
+  .service-group-heading {
+    min-height: 105px;
   }
 
   .service-group-list button {
@@ -2469,7 +2844,7 @@ footer {
   }
 
   .profile-photo-placeholder {
-    height: 185px;
+    height: 148px;
   }
 
   .profile-content {
@@ -2500,6 +2875,10 @@ footer {
     padding: 64px 0;
   }
 
+  .contact-channels {
+    grid-template-columns: 1fr;
+  }
+
   .contact h2 {
     font-size: 39px;
   }
@@ -2514,6 +2893,10 @@ footer {
 
   .contact-card {
     padding: 17px 19px 15px;
+  }
+
+  .contact-info-block {
+    padding: 19px 0;
   }
 
   .contact-row {
