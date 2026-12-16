@@ -770,61 +770,37 @@ function App() {
       : [
           {
             title:
-              lang === "MN"
-                ? "Компани ба зохицуулалт"
-                : lang === "EN"
-                  ? "Corporate & compliance"
-                  : "企业与合规",
+              lang === "EN" ? "Corporate & compliance" : "企业与合规",
             indices: [0, 3, 12, 13],
             image: "/service-corporate.png",
           },
           {
             title:
-              lang === "MN"
-                ? "Гэрээ ба оюуны өмч"
-                : lang === "EN"
-                  ? "Contracts & intellectual property"
-                  : "合同与知识产权",
+              lang === "EN" ? "Contracts & intellectual property" : "合同与知识产权",
             indices: [6, 14],
             image: "/service-contract.png",
           },
           {
             title:
-              lang === "MN"
-                ? "Маргаан ба авлага"
-                : lang === "EN"
-                  ? "Disputes & debt recovery"
-                  : "争议解决与债务追偿",
+              lang === "EN" ? "Disputes & debt recovery" : "争议解决与债务追偿",
             indices: [2, 4, 7],
             image: "/service-dispute.png",
           },
           {
             title:
-              lang === "MN"
-                ? "Хөдөлмөр ба ажлын байр"
-                : lang === "EN"
-                  ? "Employment & workplace"
-                  : "劳动关系与职场",
+              lang === "EN" ? "Employment & workplace" : "劳动关系与职场",
             indices: [1, 9, 10],
             image: "/",
           },
           {
             title:
-              lang === "MN"
-                ? "Хөрөнгө оруулалт ба зөвлөгөө"
-                : lang === "EN"
-                  ? "Investment & advisory"
-                  : "投资与法律咨询",
+              lang === "EN" ? "Investment & advisory" : "投资与法律咨询",
             indices: [5, 11],
             image: "/service-advisory.png",
           },
           {
             title:
-              lang === "MN"
-                ? "Виз ба зөвшөөрөл"
-                : lang === "EN"
-                  ? "Visas & permits"
-                  : "签证与许可",
+              lang === "EN" ? "Visas & permits" : "签证与许可",
             indices: [8],
             image: "/contact-proposal.png",
           },
@@ -1044,11 +1020,9 @@ function App() {
                       <span>
                         {t.org}
                         <small>
-                          {lang === "MN"
-                            ? "Бидний үнэт зүйл, зорилго"
-                            : lang === "EN"
-                              ? "Our values and approach"
-                              : "我们的价值观与理念"}
+                          {lang === "EN"
+                            ? "Our values and approach"
+                            : "我们的价值观与理念"}
                         </small>
                       </span>
                       <b>→</b>
@@ -1058,11 +1032,7 @@ function App() {
                       <span>
                         {t.human}
                         <small>
-                          {lang === "MN"
-                            ? "Манай хуулийн баг"
-                            : lang === "EN"
-                              ? "Our legal team"
-                              : "我们的法律团队"}
+                          {lang === "EN" ? "Our legal team" : "我们的法律团队"}
                         </small>
                       </span>
                       <b>→</b>
@@ -1070,11 +1040,9 @@ function App() {
                   </div>
                   <div className="network-note">
                     <h3>
-                      {lang === "MN"
-                        ? "Олон улсын хамтын ажиллагаа"
-                        : lang === "EN"
-                          ? "International collaboration"
-                          : "国际合作网络"}
+                      {lang === "EN"
+                        ? "International collaboration"
+                        : "国际合作网络"}
                     </h3>
                     <p>{t.network}</p>
                     <div className="value-line">{t.values}</div>
@@ -1127,18 +1095,12 @@ function App() {
             {lang !== "MN" && (
               <div className="debt-callout">
                 <b>
-                  {lang === "MN"
-                    ? "Авлага барагдуулах хууль зүйн туслалцаа хэрэгтэй юу?"
-                    : lang === "EN"
-                      ? "Need legal assistance with debt recovery?"
-                      : "需要应收账款追偿法律协助吗？"}
+                  {lang === "EN"
+                    ? "Need legal assistance with debt recovery?"
+                    : "需要应收账款追偿法律协助吗？"}
                 </b>
                 <span>
-                  {lang === "MN"
-                    ? "Бидэнтэй холбогдоорой."
-                    : lang === "EN"
-                      ? "Contact our team."
-                      : "欢迎联系我们。"}
+                  {lang === "EN" ? "Contact our team." : "欢迎联系我们。"}
                 </span>
                 <a href="tel:70118688">7011 8688 ↗</a>
               </div>
